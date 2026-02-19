@@ -8,27 +8,22 @@
 }
 
 :root {
-    /* Part 1 - Pixar Colors */
-    --banana-yellow: #FFE135;
-    --duct-tape-gray: #6B7280;
-    --pixar-bg: #1F2937;
-    --pixar-text: #F9FAFB;
-    --pixar-accent: #FBBF24;
+    /* Color Palette - Sky Flight Theme */
+    --sky-dark: #0F172A;
+    --sky-blue: #38BDF8;
+    --sky-light: #E0F2FE;
+    --sky-cloud: #FFFFFF;
 
-    /* Part 2 - Egypt Colors */
-    --desert-sand: #EDC9AF;
-    --egypt-blue: #1034A6;
-    --egypt-bg: #2C1810;
-    --egypt-text: #F5E6D3;
+    --accent-gold: #F59E0B;
+    --accent-red: #EF4444;
 
-    /* Part 3 - Pixar Finale Colors */
-    --flame-red: #FF4500;
-    --holy-white: #FFFFFF;
-    --finale-bg: #111827;
+    --text-primary: #1E293B;
+    --text-secondary: #475569;
+    --text-light: #F8FAFC;
 
-    /* Typography */
-    --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --font-handwriting: 'Caveat', cursive;
+    /* Fonts */
+    --font-main: 'Noto Sans KR', sans-serif;
+    --font-handwriting: 'Nanum Pen Script', cursive;
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -48,14 +43,14 @@
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
-    --shadow-glow: 0 0 20px rgba(255, 225, 53, 0.4);
+    --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.4);
 }
 
 body {
     font-family: var(--font-main);
     line-height: 1.7;
-    color: var(--pixar-text);
-    background: var(--pixar-bg);
+    color: var(--text-primary);
+    background: var(--sky-dark);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,8 +66,9 @@ body {
     width: 56px;
     height: 56px;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--banana-yellow), var(--pixar-accent));
-    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     cursor: pointer;
     z-index: 1000;
     box-shadow: var(--shadow-lg);
@@ -83,19 +79,34 @@ body {
 }
 
 .music-toggle:hover {
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: var(--shadow-glow);
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
 }
 
-.music-toggle:active {
-    transform: scale(0.95);
+.music-toggle.playing {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
 }
 
 .music-icon {
     width: 28px;
     height: 28px;
-    color: var(--pixar-bg);
-    transition: opacity 0.3s ease;
+    color: var(--text-light);
 }
 
 .music-toggle.playing .music-off {
@@ -107,563 +118,610 @@ body {
 }
 
 /* ==========================================
-   CONTAINER & SECTIONS
+   CONTAINER
    ========================================== */
-.part {
-    min-height: 100vh;
-    padding: var(--spacing-2xl) var(--spacing-md);
-    position: relative;
-    transition: background 0.6s ease;
-}
-
 .container {
     max-width: 640px;
     margin: 0 auto;
     padding: var(--spacing-md);
+    position: relative;
+    z-index: 2;
 }
 
-/* Part 1 - Pixar Style */
-.part-pixar {
-    background: linear-gradient(180deg, #1F2937 0%, #374151 100%);
-}
-
-/* Part 2 - Egypt Style (placeholder) */
-.part-egypt {
-    background: linear-gradient(180deg, var(--egypt-bg) 0%, #1a0f0a 100%);
-}
-
-/* Part 3 - Pixar Finale (placeholder) */
-.part-pixar-finale {
-    background: linear-gradient(180deg, var(--finale-bg) 0%, #000000 100%);
-}
-
-/* ==========================================
-   HERO SECTION
-   ========================================== */
-.hero {
-    text-align: center;
+.section {
     padding: var(--spacing-2xl) 0;
-    margin-bottom: var(--spacing-xl);
-}
-
-.sermon-title {
-    font-size: clamp(2rem, 8vw, 3.5rem);
-    font-weight: 900;
-    line-height: 1.2;
-    margin-bottom: var(--spacing-md);
-    font-family: var(--font-main);
-}
-
-.title-line {
-    display: block;
-    color: var(--pixar-text);
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.title-line.highlight {
-    color: var(--banana-yellow);
-    text-shadow: 0 0 30px rgba(255, 225, 53, 0.6);
-    animation: glow-pulse 3s ease-in-out infinite;
-}
-
-@keyframes glow-pulse {
-
-    0%,
-    100% {
-        text-shadow: 0 0 30px rgba(255, 225, 53, 0.6);
-    }
-
-    50% {
-        text-shadow: 0 0 50px rgba(255, 225, 53, 0.9);
-    }
-}
-
-.sermon-subtitle {
-    font-size: 1.25rem;
-    color: var(--duct-tape-gray);
-    font-weight: 600;
-    font-family: var(--font-main);
+    position: relative;
 }
 
 /* ==========================================
-   SCRIPTURE BOX
+   INTRO SECTION (HERO)
    ========================================== */
-.scripture-box {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 225, 53, 0.2);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    margin-bottom: var(--spacing-xl);
-    box-shadow: var(--shadow-md);
-}
-
-.section-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: var(--banana-yellow);
-    margin-bottom: var(--spacing-md);
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-}
-
-.scripture-text p {
-    margin-bottom: var(--spacing-md);
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--pixar-text);
-}
-
-.scripture-text strong {
-    color: var(--banana-yellow);
-    font-weight: 700;
-}
-
-/* ==========================================
-   GREETING BOX
-   ========================================== */
-.greeting-box {
-    margin-bottom: var(--spacing-xl);
-}
-
-.greeting-bubble {
-    background: linear-gradient(135deg, var(--banana-yellow), var(--pixar-accent));
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    text-align: center;
-    box-shadow: var(--shadow-lg);
-    transform: rotate(-1deg);
-    transition: transform 0.3s ease;
-}
-
-.greeting-bubble:hover {
-    transform: rotate(0deg) scale(1.02);
-}
-
-.greeting-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--pixar-bg);
-    margin-bottom: var(--spacing-sm);
-    font-family: var(--font-handwriting);
-}
-
-.greeting-text-alt {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--pixar-bg);
-    font-family: var(--font-handwriting);
-}
-
-/* ==========================================
-   STORY SECTIONS
-   ========================================== */
-.story-section {
-    margin-bottom: var(--spacing-2xl);
-}
-
-.story-section.dark-section {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-}
-
-.banana-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-md);
-    margin: var(--spacing-lg) 0;
-}
-
-.banana-emoji {
-    font-size: 5rem;
-    animation: banana-swing 2s ease-in-out infinite;
-}
-
-@keyframes banana-swing {
-
-    0%,
-    100% {
-        transform: rotate(-5deg);
-    }
-
-    50% {
-        transform: rotate(5deg);
-    }
-}
-
-.tape-visual {
-    font-size: 3rem;
-    opacity: 0.7;
-}
-
-.story-content {
+.hero-section {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-lg);
+    justify-content: center;
+    background: linear-gradient(180deg, #3B82F6 0%, #60A5FA 100%);
+    color: var(--text-light);
+    padding-top: var(--spacing-2xl);
+    text-align: center;
 }
 
-.story-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-}
-
-.story-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--banana-yellow);
-}
-
-.story-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--banana-yellow);
+.sermon-date {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
     margin-bottom: var(--spacing-sm);
+    display: block;
 }
 
-.story-card p {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--pixar-text);
-}
-
-.price-tag {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--duct-tape-gray);
-    margin: var(--spacing-sm) 0;
-    font-family: var(--font-main);
-}
-
-.price-tag.highlight {
-    color: var(--banana-yellow);
-    text-shadow: 0 0 20px rgba(255, 225, 53, 0.5);
-}
-
-.price-krw {
-    font-size: 1.25rem;
-    color: var(--pixar-accent);
+.main-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 900;
     margin-bottom: var(--spacing-md);
 }
 
-.highlight-card {
-    background: linear-gradient(135deg, rgba(255, 225, 53, 0.15), rgba(251, 191, 36, 0.1));
-    border: 2px solid var(--banana-yellow);
-    box-shadow: var(--shadow-glow);
+.main-title .block {
+    display: block;
+    font-size: 2rem;
+    font-weight: 300;
 }
 
-.arrow-down {
+.main-title .highlight {
+    background: linear-gradient(120deg, transparent 0%, transparent 6px, rgba(255, 255, 255, 0.3) 6px, rgba(255, 255, 255, 0.3) 100%);
+}
+
+.main-subtitle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.hero-image {
+    margin-top: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    transform: perspective(1000px) rotateX(10deg);
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
-    font-size: 3rem;
-    color: var(--banana-yellow);
-    animation: bounce 2s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.scroll-indicator .arrow {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
 }
 
 @keyframes bounce {
 
     0%,
+    20%,
+    50%,
+    80%,
     100% {
         transform: translateY(0);
     }
 
-    50% {
-        transform: translateY(10px);
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
     }
 }
 
 /* ==========================================
-   REVEAL BOX (Serial Killer Story)
+   GREETING SECTION
    ========================================== */
-.reveal-box {
-    background: rgba(220, 38, 38, 0.1);
-    border: 2px solid rgba(220, 38, 38, 0.3);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
+.greeting-section {
+    background: #FFFFFF;
+    color: var(--text-primary);
+}
+
+.greeting-card {
+    background: #F8FAFC;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
     text-align: center;
 }
 
-.reveal-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--pixar-text);
-    margin-bottom: var(--spacing-sm);
+.greeting-card .image-wrapper {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
 }
 
-.reveal-warning {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #FCA5A5;
-    margin: var(--spacing-md) 0;
+.greeting-card img {
+    width: 100%;
+    height: auto;
+}
+
+.handwriting {
+    font-family: var(--font-handwriting);
+    font-size: 2rem;
+    color: var(--sky-blue);
+    margin-bottom: var(--spacing-xs);
 }
 
 /* ==========================================
-   KEY MESSAGE
+   PART 1: GRAVITY (Dark Theme)
    ========================================== */
-.key-message {
-    margin: var(--spacing-2xl) 0;
+.part-gravity {
+    background: #1E293B;
+    color: var(--text-light);
+}
+
+.section-heading {
+    font-size: 1.5rem;
+    color: var(--sky-blue);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 700;
+}
+
+.section-subheading {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: var(--spacing-xl);
+}
+
+.story-block {
+    margin-bottom: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.image-wrapper {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.text-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--sky-blue);
+}
+
+.highlight-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FCA5A5;
+    /* Light Red */
+    margin-top: var(--spacing-sm);
+}
+
+.definition {
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-sm) 0;
+}
+
+.hanja {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--sky-blue);
 }
 
 .message-box {
-    background: linear-gradient(135deg, rgba(255, 225, 53, 0.2), rgba(251, 191, 36, 0.15));
-    border: 3px solid var(--banana-yellow);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-lg);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
-    box-shadow: var(--shadow-glow);
-}
-
-.message-title {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--banana-yellow);
     text-align: center;
-    margin-bottom: var(--spacing-lg);
 }
 
-.message-content {
-    font-size: 1.125rem;
-    line-height: 1.8;
-}
-
-.message-main {
+.impact-text {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--pixar-text);
-    margin-bottom: var(--spacing-md);
-    text-align: center;
-}
-
-.message-sub {
-    color: var(--duct-tape-gray);
-    margin-bottom: var(--spacing-lg);
-    text-align: center;
-}
-
-.message-highlight {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
     margin-top: var(--spacing-md);
-}
-
-.message-highlight strong {
-    font-size: 1.25rem;
-    color: var(--banana-yellow);
-    display: block;
-    margin-bottom: var(--spacing-sm);
-}
-
-.message-highlight ul {
-    list-style: none;
-    margin: var(--spacing-md) 0;
-}
-
-.message-highlight li {
-    font-size: 1.125rem;
-    color: var(--pixar-text);
-    margin-bottom: var(--spacing-sm);
-    padding-left: var(--spacing-md);
-    position: relative;
-}
-
-.message-highlight li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--banana-yellow);
-    font-weight: 700;
-}
-
-.message-conclusion {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--banana-yellow);
-    text-align: center;
-    margin-top: var(--spacing-md);
+    line-height: 1.4;
 }
 
 /* ==========================================
-   DEVICE CARDS (iPad Story)
+   SCRIPTURE SECTION
    ========================================== */
-.golden-card {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 193, 7, 0.1));
-    border: 2px solid #FFD700;
-}
-
-.device-spec {
-    font-size: 0.875rem;
-    color: var(--pixar-accent);
-    font-family: var(--font-main);
-    margin-bottom: var(--spacing-sm);
-    font-weight: 600;
-}
-
-.tragedy-box {
-    background: rgba(220, 38, 38, 0.15);
-    border: 2px dashed rgba(220, 38, 38, 0.4);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
-    text-align: center;
-}
-
-.tragedy-emoji {
-    font-size: 4rem;
-    margin-bottom: var(--spacing-sm);
-}
-
-.tragedy-text {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #FCA5A5;
-    margin-bottom: var(--spacing-sm);
-}
-
-.tragedy-detail {
-    font-size: 1rem;
-    color: var(--duct-tape-gray);
-}
-
-.broken-card {
-    background: rgba(107, 114, 128, 0.2);
-    border: 2px solid var(--duct-tape-gray);
-}
-
-.broken-insight {
-    font-style: italic;
-    color: var(--pixar-accent);
-    margin-top: var(--spacing-md);
-    padding-top: var(--spacing-md);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.reflection-box {
-    background: rgba(0, 0, 0, 0.4);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
-    text-align: center;
-}
-
-.reflection-text {
-    font-size: 1.125rem;
-    color: var(--duct-tape-gray);
-    margin-bottom: var(--spacing-sm);
-}
-
-.reflection-emphasis {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--banana-yellow);
-}
-
-/* ==========================================
-   SCROLL HINT
-   ========================================== */
-.scroll-hint {
-    text-align: center;
-    margin-top: var(--spacing-2xl);
+.scripture-section {
+    background: #0F172A;
     padding: var(--spacing-xl) 0;
 }
 
-.scroll-hint p {
-    font-size: 1rem;
-    color: var(--duct-tape-gray);
-    margin-bottom: var(--spacing-sm);
+.scripture-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--text-light);
 }
 
-.scroll-arrow {
-    font-size: 2rem;
-    color: var(--banana-yellow);
-    animation: bounce 2s ease-in-out infinite;
+.scripture-header {
+    display: inline-block;
+    background: var(--sky-blue);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+.scripture-body p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.scripture-body .accent {
+    color: var(--accent-gold);
+    font-weight: 900;
+    font-size: 1.4rem;
 }
 
 /* ==========================================
-   IMAGE CONTAINERS
+   PART 2: FLIGHT (Sky Theme)
    ========================================== */
-.image-container {
-    margin: var(--spacing-lg) 0;
+.part-flight {
+    background: linear-gradient(180deg, #BAE6FD 0%, #FFFFFF 100%);
+    color: var(--text-primary);
+}
+
+.section-heading.light {
+    color: #0284C7;
+}
+
+.section-subheading.light {
+    color: #0F172A;
+}
+
+.text-content.light-text h3 {
+    color: #0284C7;
+}
+
+.text-content.light-text .highlight-text {
+    color: #D97706;
+    /* Golden color */
+}
+
+.flight-message {
     text-align: center;
+    padding: var(--spacing-xl) 0;
 }
 
-.image-container img {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.image-container img:hover {
-    transform: scale(1.02);
-    box-shadow: var(--shadow-glow);
-}
-
-.image-caption {
-    margin-top: var(--spacing-sm);
-    font-size: 0.875rem;
-    color: var(--duct-tape-gray);
+.flight-message blockquote {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-top: var(--spacing-md);
     font-style: italic;
 }
 
+.flight-message .highlight {
+    background: linear-gradient(120deg, transparent 0%, transparent 6px, rgba(56, 189, 248, 0.3) 6px, rgba(56, 189, 248, 0.3) 100%);
+}
+
 /* ==========================================
-   RESPONSIVE DESIGN
+   PART 3: TREASURE (Golden Theme)
    ========================================== */
-@media (max-width: 480px) {
-    .part {
-        padding: var(--spacing-xl) var(--spacing-sm);
+.part-treasure {
+    background: #FFFBEB;
+    /* Light yellow bg */
+    padding-bottom: var(--spacing-2xl);
+}
+
+.treasure-box {
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2);
+    overflow: hidden;
+    text-align: center;
+}
+
+.treasure-box .content {
+    padding: var(--spacing-lg);
+}
+
+.final-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #F59E0B, #D97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--spacing-xs);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #92400E;
+    font-weight: 600;
+}
+
+.divider {
+    height: 4px;
+    width: 50px;
+    background: #FBBF24;
+    margin: var(--spacing-md) auto;
+    border-radius: 2px;
+}
+
+.final-message {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.strike {
+    text-decoration: line-through;
+    color: #9CA3AF;
+}
+
+.flight-text {
+    color: #0284C7;
+    font-weight: 900;
+    font-size: 1.4rem;
+}
+
+.call-to-action {
+    text-align: center;
+    margin-top: var(--spacing-2xl);
+}
+
+.slogan-box {
+    background: #0F172A;
+    color: #FFF;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-md);
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.3);
+}
+
+/* ==========================================
+   PART 4: ENDING (Interactive)
+   ========================================== */
+.part-ending {
+    background: #F1F5F9;
+    padding-top: var(--spacing-2xl);
+    padding-bottom: var(--spacing-2xl);
+}
+
+.ending-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid #E2E8F0;
+    transition: transform 0.3s ease;
+}
+
+.ending-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Small Talk */
+.question-list {
+    list-style: none;
+}
+
+.question-list li {
+    background: #F8FAFC;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+}
+
+.q-icon {
+    font-weight: 900;
+    color: var(--sky-blue);
+    font-size: 1.1rem;
+    min-width: 35px;
+}
+
+.question-list p {
+    font-size: 1rem;
+}
+
+/* Prayer Card */
+.prayer-card {
+    background: linear-gradient(135deg, #FFFBEB, #FFFFFF);
+    border-color: #FEF3C7;
+}
+
+.prayer-box {
+    font-family: var(--font-handwriting);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #4B5563;
+    text-align: center;
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius-md);
+    border: 2px dashed #FCD34D;
+}
+
+.name-placeholder {
+    color: var(--accent-red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.prayer-box .highlight {
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+/* Commitment Card */
+.commitment-card {
+    text-align: center;
+}
+
+.commitment-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.commitment-btn {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    white-space: normal;
+}
+
+.commitment-btn:hover {
+    border-color: var(--sky-blue);
+    background: #F0F9FF;
+    transform: scale(1.02);
+}
+
+.commitment-display {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
     }
 
-    .container {
-        padding: var(--spacing-sm);
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.commitment-display .selected-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    display: block;
+}
+
+.commitment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.commitment-display .check-icon {
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+.footer {
+    background: #0F172A;
+    color: #64748B;
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 640px) {
+    .main-title {
+        font-size: 2.8rem;
     }
 
-    .sermon-title {
-        font-size: 2rem;
-    }
-
-    .section-title {
+    .section-subheading {
         font-size: 1.5rem;
     }
 
-    .message-box {
-        padding: var(--spacing-lg);
+    .story-block {
+        flex-direction: column;
     }
 
-    .music-toggle {
-        width: 48px;
-        height: 48px;
-        top: 1rem;
-        right: 1rem;
+    .story-block.reverse {
+        flex-direction: column;
     }
 
-    .music-icon {
-        width: 24px;
-        height: 24px;
+    .commitment-btn {
+        font-size: 0.95rem;
     }
-}
 
-/* ==========================================
-   ACCESSIBILITY
-   ========================================== */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    .prayer-box {
+        font-size: 1.3rem;
     }
-}
-
-/* Focus styles for keyboard navigation */
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid var(--banana-yellow);
-    outline-offset: 2px;
 }
