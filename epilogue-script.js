@@ -1,48 +1,121 @@
-// ===== Background Audio (BGM) =====
-let bgmAudio = null;
+// ===== Praise Piano Web Audio Synthesizer =====
+let audioCtx = null;
 let isBgmPlaying = false;
-let isUserInteracted = false;
+let bgmLoopTimer = null;
 
-function initAudio() {
-    if (bgmAudio) return;
-    bgmAudio = new Audio('background-music.mp3');
-    bgmAudio.loop = true;
-    bgmAudio.volume = 0.5;
+// Warm Praise Piano Chord Progression & Melody
+// F - C/E - Dm - Am/C - Bb - F/A - Gm7 - C7
+const praiseNotes = [
+    // [chord notes (Hz), melody note (Hz), duration (sec)]
+    { chord: [174.61, 261.63, 349.23], melody: 523.25, dur: 1.2 }, // F (C5)
+    { chord: [174.61, 261.63, 349.23], melody: 440.00, dur: 0.8 }, // (A4)
+    { chord: [174.61, 261.63, 349.23], melody: 523.25, dur: 1.0 }, // (C5)
+    
+    { chord: [164.81, 261.63, 329.63], melody: 659.25, dur: 1.2 }, // C/E (E5)
+    { chord: [164.81, 261.63, 329.63], melody: 587.33, dur: 0.8 }, // (D5)
+    { chord: [164.81, 261.63, 329.63], melody: 523.25, dur: 1.0 }, // (C5)
+    
+    { chord: [146.83, 220.00, 349.23], melody: 440.00, dur: 1.2 }, // Dm (A4)
+    { chord: [146.83, 220.00, 349.23], melody: 392.00, dur: 0.8 }, // (G4)
+    { chord: [146.83, 220.00, 349.23], melody: 349.23, dur: 1.0 }, // (F4)
+    
+    { chord: [130.81, 220.00, 329.63], melody: 349.23, dur: 1.0 }, // Am/C (F4)
+    { chord: [130.81, 220.00, 329.63], melody: 392.00, dur: 1.0 }, // (G4)
+    { chord: [130.81, 220.00, 329.63], melody: 440.00, dur: 1.0 }, // (A4)
+    
+    { chord: [116.54, 233.08, 349.23], melody: 466.16, dur: 1.5 }, // Bb (Bb4)
+    { chord: [116.54, 233.08, 349.23], melody: 440.00, dur: 1.0 }, // (A4)
+    { chord: [116.54, 233.08, 349.23], melody: 392.00, dur: 1.0 }, // (G4)
+    
+    { chord: [174.61, 261.63, 349.23], melody: 349.23, dur: 2.0 }  // F resolve
+];
 
-    bgmAudio.addEventListener('play', () => {
-        isBgmPlaying = true;
-        updateBgmBtnState();
+let currentNoteIdx = 0;
+
+function playPianoNote(freq, startTime, duration, vol = 0.15) {
+    if (!audioCtx) return;
+    try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        // Warm Soft Piano Tone (Triangle + Lowpass Filter)
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1200, startTime);
+
+        // Soft Envelope
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.5);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.6);
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+function scheduleNextPraiseStep() {
+    if (!isBgmPlaying || !audioCtx) return;
+
+    const note = praiseNotes[currentNoteIdx];
+    const now = audioCtx.currentTime;
+
+    // Play Chord accompaniment (soft Arpeggio)
+    note.chord.forEach((freq, idx) => {
+        playPianoNote(freq, now + idx * 0.12, note.dur, 0.08);
     });
 
-    bgmAudio.addEventListener('pause', () => {
-        isBgmPlaying = false;
-        updateBgmBtnState();
-    });
+    // Play Melody line
+    playPianoNote(note.melody, now, note.dur, 0.22);
+
+    currentNoteIdx = (currentNoteIdx + 1) % praiseNotes.length;
+    bgmLoopTimer = setTimeout(scheduleNextPraiseStep, note.dur * 1000);
+}
+
+function initPraiseBGM() {
+    if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            audioCtx = new AudioContext();
+        }
+    }
 }
 
 function startBGM() {
-    initAudio();
-    if (!bgmAudio) return;
-    bgmAudio.play().then(() => {
+    initPraiseBGM();
+    if (!audioCtx) return;
+
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+
+    if (!isBgmPlaying) {
         isBgmPlaying = true;
+        currentNoteIdx = 0;
         updateBgmBtnState();
-    }).catch(err => {
-        console.log('Autoplay prevented by browser:', err);
-    });
+        scheduleNextPraiseStep();
+    }
 }
 
 function toggleBGM(e) {
     if (e) e.stopPropagation();
-    initAudio();
-    if (!bgmAudio) return;
+    initPraiseBGM();
 
     if (isBgmPlaying) {
-        bgmAudio.pause();
+        isBgmPlaying = false;
+        if (bgmLoopTimer) clearTimeout(bgmLoopTimer);
+        if (audioCtx) audioCtx.suspend();
+        updateBgmBtnState();
     } else {
-        bgmAudio.play().then(() => {
-            isBgmPlaying = true;
-            updateBgmBtnState();
-        }).catch(err => console.log(err));
+        startBGM();
     }
 }
 
@@ -55,23 +128,19 @@ function updateBgmBtnState() {
     if (isBgmPlaying) {
         btn.classList.add('playing');
         btn.classList.remove('muted');
-        if (textSpan) textSpan.textContent = '음악 ON';
-        if (iconSpan) iconSpan.textContent = '🎵';
+        if (textSpan) textSpan.textContent = '찬양 ON';
+        if (iconSpan) iconSpan.textContent = '🎹';
     } else {
         btn.classList.remove('playing');
         btn.classList.add('muted');
-        if (textSpan) textSpan.textContent = '음악 OFF';
+        if (textSpan) textSpan.textContent = '찬양 OFF';
         if (iconSpan) iconSpan.textContent = '🔇';
     }
 }
 
 // Auto play audio on first user touch / click anywhere
 function handleFirstInteraction() {
-    if (isUserInteracted) return;
-    isUserInteracted = true;
     startBGM();
-    document.removeEventListener('click', handleFirstInteraction);
-    document.removeEventListener('touchstart', handleFirstInteraction);
 }
 
 document.addEventListener('click', handleFirstInteraction, { once: true });
@@ -131,7 +200,7 @@ const slideIds = ['slide-1', 'slide-2', 'slide-3', 'slide-4', 'slide-5', 'slide-
 let currentSlide = -1;
 
 function enterSlides() {
-    startBGM(); // Start music on entering slides
+    startBGM(); // Start praise piano on entering slides
 
     const opening = document.getElementById('opening');
     const wrapper = document.getElementById('slides-wrapper');
