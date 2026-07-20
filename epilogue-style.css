@@ -742,3 +742,49 @@ body {
     .dist-label { font-size: 0.68rem; }
     .refl-option { padding: 0.75rem 0.8rem; font-size: 0.84rem; }
 }
+
+/* ===== BGM TOGGLE BUTTON ===== */
+.bgm-toggle-btn {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 2000;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    color: var(--accent-gold);
+    border-radius: 100px;
+    padding: 0.45rem 0.85rem;
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+}
+
+.bgm-toggle-btn:hover {
+    transform: scale(1.05);
+    background: rgba(17, 34, 64, 0.95);
+    border-color: var(--accent-gold);
+}
+
+.bgm-toggle-btn.muted {
+    opacity: 0.6;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
+}
+
+.bgm-toggle-btn.playing .bgm-icon {
+    animation: noteRotate 2s linear infinite;
+}
+
+@keyframes noteRotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(15deg) scale(1.15); }
+    100% { transform: rotate(0deg) scale(1); }
+}

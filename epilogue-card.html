@@ -6,11 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="description" content="🚨 '너랑 나는 급이 달라' 50km 너머 절대 안 섞인다던 두 사람의 반전 스토리! 3분 드라마틱 에필로그 🍿">
     
-    <!-- Open Graph (카카오톡 미리보기 카드 후킹) -->
+    <!-- Open Graph (카카오톡 미리보기 카드 후킹 & 썸네일) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="🔥 절대 안 섞인다던 두 사람의 50km 반전 스토리! 🍿">
     <meta property="og:description" content="🚨 청담동 복도 실화부터 로마 백부장 이야기까지... 내 마음속 그어진 선을 깨부수는 3분 에필로그!">
+    <meta property="og:image" content="https://cornerstone12107-wq.github.io/sermon-rewind-flight/images/og-thumbnail.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="송천교회 고등부 드라마틱 에필로그">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🔥 절대 안 섞인다던 두 사람의 50km 반전 스토리! 🍿">
+    <meta name="twitter:description" content="🚨 청담동 복도 실화부터 로마 백부장 이야기까지... 내 마음속 그어진 선을 깨부수는 3분 에필로그!">
+    <meta name="twitter:image" content="https://cornerstone12107-wq.github.io/sermon-rewind-flight/images/og-thumbnail.png">
     <title>드라마틱 에필로그 — 우리 만남은 우연이 아니야</title>
 
     <!-- Google Fonts -->
@@ -21,6 +30,12 @@
 </head>
 
 <body class="new-theme">
+
+<!-- ===== BGM TOGGLE BUTTON ===== -->
+<button id="bgmToggle" class="bgm-toggle-btn" onclick="toggleBGM(event)" aria-label="배경음악 토글">
+    <span class="bgm-icon">🎵</span>
+    <span class="bgm-text">음악 ON</span>
+</button>
 
 <!-- ===== CINEMATIC OPENING ===== -->
 <section id="opening" onclick="enterSlides()">

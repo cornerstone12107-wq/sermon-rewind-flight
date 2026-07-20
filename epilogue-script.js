@@ -1,3 +1,83 @@
+// ===== Background Audio (BGM) =====
+let bgmAudio = null;
+let isBgmPlaying = false;
+let isUserInteracted = false;
+
+function initAudio() {
+    if (bgmAudio) return;
+    bgmAudio = new Audio('background-music.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.5;
+
+    bgmAudio.addEventListener('play', () => {
+        isBgmPlaying = true;
+        updateBgmBtnState();
+    });
+
+    bgmAudio.addEventListener('pause', () => {
+        isBgmPlaying = false;
+        updateBgmBtnState();
+    });
+}
+
+function startBGM() {
+    initAudio();
+    if (!bgmAudio) return;
+    bgmAudio.play().then(() => {
+        isBgmPlaying = true;
+        updateBgmBtnState();
+    }).catch(err => {
+        console.log('Autoplay prevented by browser:', err);
+    });
+}
+
+function toggleBGM(e) {
+    if (e) e.stopPropagation();
+    initAudio();
+    if (!bgmAudio) return;
+
+    if (isBgmPlaying) {
+        bgmAudio.pause();
+    } else {
+        bgmAudio.play().then(() => {
+            isBgmPlaying = true;
+            updateBgmBtnState();
+        }).catch(err => console.log(err));
+    }
+}
+
+function updateBgmBtnState() {
+    const btn = document.getElementById('bgmToggle');
+    if (!btn) return;
+    const textSpan = btn.querySelector('.bgm-text');
+    const iconSpan = btn.querySelector('.bgm-icon');
+
+    if (isBgmPlaying) {
+        btn.classList.add('playing');
+        btn.classList.remove('muted');
+        if (textSpan) textSpan.textContent = '음악 ON';
+        if (iconSpan) iconSpan.textContent = '🎵';
+    } else {
+        btn.classList.remove('playing');
+        btn.classList.add('muted');
+        if (textSpan) textSpan.textContent = '음악 OFF';
+        if (iconSpan) iconSpan.textContent = '🔇';
+    }
+}
+
+// Auto play audio on first user touch / click anywhere
+function handleFirstInteraction() {
+    if (isUserInteracted) return;
+    isUserInteracted = true;
+    startBGM();
+    document.removeEventListener('click', handleFirstInteraction);
+    document.removeEventListener('touchstart', handleFirstInteraction);
+}
+
+document.addEventListener('click', handleFirstInteraction, { once: true });
+document.addEventListener('touchstart', handleFirstInteraction, { once: true });
+
+
 // ===== Stars =====
 (function createStars() {
     const container = document.getElementById('starsContainer');
@@ -51,6 +131,8 @@ const slideIds = ['slide-1', 'slide-2', 'slide-3', 'slide-4', 'slide-5', 'slide-
 let currentSlide = -1;
 
 function enterSlides() {
+    startBGM(); // Start music on entering slides
+
     const opening = document.getElementById('opening');
     const wrapper = document.getElementById('slides-wrapper');
     const navBar = document.getElementById('navBar');
