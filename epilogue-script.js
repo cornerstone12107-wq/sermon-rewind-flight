@@ -1,298 +1,206 @@
-// ===== Background Music =====
-let audioContext;
-let isPlaying = false;
-let oscillators = [];
-let gainNodes = [];
-
-function initAudio() {
-    if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+// ===== Stars =====
+(function createStars() {
+    const container = document.getElementById('starsContainer');
+    if (!container) return;
+    for (let i = 0; i < 65; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2.5 + 0.5;
+        star.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(Math.random()*3+2).toFixed(1)}s;--delay:${(Math.random()*4).toFixed(1)}s;`;
+        container.appendChild(star);
     }
-}
+})();
 
-function createAmbientMusic() {
-    if (!audioContext) return;
+// ===== Title character animation =====
+(function animateTitle() {
+    const container = document.getElementById('mainTitle');
+    if (!container) return;
 
-    // Stop any existing music
-    stopMusic();
+    const line1 = '우리 만남은';
+    const line2 = '우연이 아니야';
+    const goldChars = new Set([0, 1, 2]); // "우연이" (line2)
 
-    // Create a subtle lo-fi music soundscape
-    const now = audioContext.currentTime;
+    let delay = 1.0;
 
-    // Lo-fi chord progression (C - Am - F - G)
-    const chordProgression = [
-        [261.63, 329.63, 392.00], // C major (C, E, G)
-        [220.00, 261.63, 329.63], // A minor (A, C, E)
-        [174.61, 220.00, 261.63], // F major (F, A, C)
-        [196.00, 246.94, 293.66]  // G major (G, B, D)
-    ];
-
-    let chordIndex = 0;
-
-    function playChord(startTime, duration) {
-        const chord = chordProgression[chordIndex % chordProgression.length];
-
-        chord.forEach((freq, noteIndex) => {
-            const osc = audioContext.createOscillator();
-            const gain = audioContext.createGain();
-
-            // Use triangle wave for warmer, piano-like sound
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, startTime);
-
-            // Gentle envelope for lo-fi feel
-            gain.gain.setValueAtTime(0, startTime);
-            gain.gain.linearRampToValueAtTime(0.03, startTime + 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.015, startTime + duration - 0.2);
-            gain.gain.linearRampToValueAtTime(0.001, startTime + duration);
-
-            osc.connect(gain);
-            gain.connect(audioContext.destination);
-            osc.start(startTime);
-            osc.stop(startTime + duration);
-
-            oscillators.push(osc);
-            gainNodes.push(gain);
+    function addLine(text, goldSet) {
+        [...text].forEach((char, i) => {
+            if (char === ' ') {
+                const sp = document.createElement('span');
+                sp.style.display = 'inline-block';
+                sp.style.width = '0.3em';
+                container.appendChild(sp);
+                delay += 0.04;
+                return;
+            }
+            const span = document.createElement('span');
+            span.className = 'char' + (goldSet && goldSet.has(i) ? ' gold-char' : '');
+            span.textContent = char;
+            span.style.animationDelay = delay.toFixed(2) + 's';
+            delay += 0.07;
+            container.appendChild(span);
         });
-
-        chordIndex++;
     }
 
-    // Play chord progression (each chord lasts 2 seconds)
-    for (let i = 0; i < 8; i++) {
-        playChord(now + i * 2, 2.2);
-    }
+    addLine(line1, null);
+    container.appendChild(document.createElement('br'));
+    addLine(line2, goldChars);
+})();
 
-    // Add subtle bass note
-    const bass = audioContext.createOscillator();
-    const bassGain = audioContext.createGain();
-    bass.type = 'sine';
-    bass.frequency.setValueAtTime(130.81, now); // C2
-    bassGain.gain.setValueAtTime(0.08, now);
-    bass.connect(bassGain);
-    bassGain.connect(audioContext.destination);
-    bass.start(now);
-    bass.stop(now + 16);
+// ===== Slides navigation =====
+const slideIds = ['slide-1', 'slide-2', 'slide-3', 'slide-4', 'slide-5', 'slide-final'];
+let currentSlide = -1;
 
-    oscillators.push(bass);
-    gainNodes.push(bassGain);
+function enterSlides() {
+    const opening = document.getElementById('opening');
+    const wrapper = document.getElementById('slides-wrapper');
+    const navBar = document.getElementById('navBar');
 
-    isPlaying = true;
-    document.getElementById('musicToggle').classList.add('playing');
+    opening.style.transition = 'opacity 0.5s ease';
+    opening.style.opacity = '0';
 
-    // Loop the music
     setTimeout(() => {
-        if (isPlaying) {
-            createAmbientMusic();
-        }
-    }, 15500);
+        opening.style.display = 'none';
+        wrapper.style.display = 'block';
+        navBar.classList.add('visible');
+        currentSlide = 0;
+        showSlide(0);
+    }, 500);
 }
-
-function stopMusic() {
-    oscillators.forEach(osc => {
-        try {
-            osc.stop();
-        } catch (e) {
-            // Oscillator already stopped
-        }
-    });
-    oscillators = [];
-    gainNodes = [];
-    isPlaying = false;
-    document.getElementById('musicToggle').classList.remove('playing');
-}
-
-// Music toggle button
-document.getElementById('musicToggle').addEventListener('click', () => {
-    initAudio();
-
-    if (isPlaying) {
-        stopMusic();
-    } else {
-        createAmbientMusic();
-    }
-});
-
-// ===== Story Carousel =====
-let currentSlide = 0;
-const slides = document.querySelectorAll('.story-slide');
-const totalSlides = slides.length;
-const dotsContainer = document.getElementById('carouselDots');
-
-// Create dots
-for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement('div');
-    dot.classList.add('carousel-dot');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goToSlide(i));
-    dotsContainer.appendChild(dot);
-}
-
-const dots = document.querySelectorAll('.carousel-dot');
 
 function showSlide(index) {
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
-
-    slides[index].classList.add('active');
-    dots[index].classList.add('active');
+    slideIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', i === index);
+    });
+    updateNav();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function nextSlide() {
-    currentSlide = (currentSlide + 1) % totalSlides;
+function navigate(dir) {
+    const next = currentSlide + dir;
+    if (next < 0 || next >= slideIds.length) return;
+    currentSlide = next;
     showSlide(currentSlide);
 }
 
-function goToSlide(index) {
-    currentSlide = index;
-    showSlide(currentSlide);
-}
+function updateNav() {
+    const prev = document.getElementById('prevBtn');
+    const next = document.getElementById('nextBtn');
+    const counter = document.getElementById('navCounter');
 
-// Auto-advance carousel
-let carouselInterval = setInterval(nextSlide, 4000);
+    if (prev) prev.disabled = (currentSlide === 0);
+    if (counter) counter.textContent = `${currentSlide + 1} / ${slideIds.length}`;
 
-// Pause on hover
-const carousel = document.querySelector('.story-carousel');
-carousel.addEventListener('mouseenter', () => {
-    clearInterval(carouselInterval);
-});
-
-carousel.addEventListener('mouseleave', () => {
-    carouselInterval = setInterval(nextSlide, 4000);
-});
-
-// Touch swipe support for mobile
-let touchStartX = 0;
-let touchEndX = 0;
-
-carousel.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-    clearInterval(carouselInterval);
-});
-
-carousel.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-    carouselInterval = setInterval(nextSlide, 4000);
-});
-
-function handleSwipe() {
-    if (touchEndX < touchStartX - 50) {
-        // Swipe left
-        nextSlide();
-    }
-    if (touchEndX > touchStartX + 50) {
-        // Swipe right
-        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-        showSlide(currentSlide);
+    if (next) {
+        if (currentSlide === slideIds.length - 1) {
+            next.textContent = '처음으로 ↺';
+            next.onclick = () => { currentSlide = 0; showSlide(0); };
+        } else {
+            next.textContent = '다음 →';
+            next.onclick = () => navigate(1);
+        }
     }
 }
 
-// Initialize first slide
-showSlide(0);
-
-// ===== Toast Notification =====
-function showToast(message) {
-    const toast = document.getElementById('toast');
-    const toastMessage = document.getElementById('toastMessage');
-
-    toastMessage.textContent = message;
-    toast.classList.add('show');
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3000);
+function updateProgress() {
+    const bar = document.getElementById('progressBar');
+    if (bar) bar.style.width = (((currentSlide + 1) / slideIds.length) * 100) + '%';
 }
 
-// ===== Share Button =====
-document.getElementById('shareBtn').addEventListener('click', async () => {
-    const shareData = {
-        title: '드라마 에필로그 | 불안해 하지 말고, 불 안에 있어줘',
-        text: '송천교회 고등부 설교 에필로그 - 오늘의 설교 요약, 식탁 질문, 축복 기도가 담겨 있습니다.',
+// ===== Reflection =====
+function selectReflection(btn, groupId) {
+    const group = document.getElementById(groupId);
+    if (group) {
+        group.querySelectorAll('.refl-option').forEach(b => b.classList.remove('selected'));
+    }
+    btn.classList.add('selected');
+    const resp = document.getElementById(groupId + '-response');
+    if (resp) resp.classList.add('visible');
+}
+
+// ===== Pledge =====
+function togglePledge(line) {
+    line.classList.toggle('checked');
+    const total = document.querySelectorAll('#pledgeLines .pledge-line').length;
+    const checked = document.querySelectorAll('#pledgeLines .pledge-line.checked').length;
+    const counter = document.getElementById('pledgeCounter');
+    if (counter) {
+        counter.textContent = checked + ' / ' + total + ' 선택됨';
+        counter.classList.toggle('complete', checked === total);
+    }
+}
+
+// ===== Prayer name =====
+function updatePrayerName(name) {
+    const display = name.trim() || '[이름]';
+    const d1 = document.getElementById('prayerNameDisplay');
+    const d2 = document.getElementById('prayerNameDisplay2');
+    if (d1) d1.textContent = display;
+    if (d2) d2.textContent = display;
+}
+
+// ===== Share / Copy =====
+function handleShare() {
+    const shareTitle = '🔥 "절대 안 섞인다"던 두 사람의 50km 반전 스토리! 🍿';
+    const shareText = `🚨 "너랑 나는 급이 달라" 청담동 복도에서 생긴 일...
+🔥 50km 너머 절대 못 섞인다던 두 사람의 반전 스토리 😱
+
+👀 내 마음속 그어진 선을 깨부수는 3분 에필로그!
+👇 카톡 링크에서 바로 확인해 보세요!`;
+
+    const data = {
+        title: shareTitle,
+        text: shareText,
         url: window.location.href
     };
 
     if (navigator.share) {
-        try {
-            await navigator.share(shareData);
-            showToast('공유되었습니다!');
-        } catch (err) {
-            if (err.name !== 'AbortError') {
-                fallbackShare();
-            }
-        }
+        navigator.share(data).catch(() => {});
     } else {
-        fallbackShare();
+        navigator.clipboard.writeText(shareText + '\n' + window.location.href)
+            .then(() => showToast('후킹 공유 문구와 링크가 복사되었습니다! 🔥'));
     }
-});
-
-function fallbackShare() {
-    const url = window.location.href;
-    navigator.clipboard.writeText(url).then(() => {
-        showToast('링크가 복사되었습니다!');
-    }).catch(() => {
-        showToast('공유 기능을 사용할 수 없습니다.');
-    });
 }
 
-// ===== Copy Button =====
-document.getElementById('copyBtn').addEventListener('click', () => {
-    const summaryText = document.querySelector('.summary-text').textContent;
-    const keyMessage = document.querySelector('.message-text').textContent;
-    const questionText = document.querySelector('.question-text').textContent;
-    const prayerTexts = Array.from(document.querySelectorAll('.prayer-text p'))
-        .map(p => p.textContent.trim())
-        .join('\n\n');
-    const commitmentText = document.querySelector('.commitment-text').textContent;
+function handleCopy() {
+    const copyText = `🚨 "너랑 나는 급이 달라" 청담동 복도 실화 이야기...
+🔥 50km 너머 절대 안 섞인다던 두 사람의 미친 반전 스토리를 아시나요? 😱
 
-    const fullText = `
-📖 오늘의 설교 요약
-${summaryText.trim()}
+👀 내 마음속 그어진 선을 깨부수는 3분 에필로그 🍿
+"우리 만남은 우연이 아니야"
 
-💡 ${keyMessage.trim()}
+👇 링크 클릭하고 3분 만에 확인하기
+${window.location.href}`;
 
-💬 오늘의 식탁 질문
-${questionText.trim()}
+    navigator.clipboard.writeText(copyText)
+        .then(() => showToast('카톡 공유 문구가 복사되었습니다! 🔥'))
+        .catch(() => showToast('복사에 실패했습니다.'));
+}
 
-🙏 자녀(친구) 축복 기도문
-${prayerTexts}
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
 
-✍️ 나의 다짐
-${commitmentText.trim()}
-
----
-송천교회 고등부 | 드라마 에필로그
-    `.trim();
-
-    navigator.clipboard.writeText(fullText).then(() => {
-        showToast('내용이 복사되었습니다!');
-    }).catch(() => {
-        showToast('복사에 실패했습니다.');
-    });
+// ===== Keyboard navigation =====
+document.addEventListener('keydown', e => {
+    if (currentSlide < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
 });
 
-// ===== Smooth Scroll =====
-document.documentElement.style.scrollBehavior = 'smooth';
+// ===== Touch swipe =====
+let touchStartX = 0;
+document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+}, { passive: true });
 
-// ===== Intersection Observer for Animations =====
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe cards
-document.querySelectorAll('.summary-card, .question-card, .prayer-card, .commitment-card').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'all 0.6s ease-out';
-    observer.observe(card);
-});
+document.addEventListener('touchend', e => {
+    if (currentSlide < 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 60) navigate(dx < 0 ? 1 : -1);
+}, { passive: true });

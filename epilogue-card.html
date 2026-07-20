@@ -3,215 +3,282 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="불안해 하지 말고, 불 안에 있어줘 - 드라마 에필로그">
-    <title>드라마 에필로그 | 불안해 하지 말고, 불 안에 있어줘</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="🚨 '너랑 나는 급이 달라' 50km 너머 절대 안 섞인다던 두 사람의 반전 스토리! 3분 드라마틱 에필로그 🍿">
+    
+    <!-- Open Graph (카카오톡 미리보기 카드 후킹) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🔥 절대 안 섞인다던 두 사람의 50km 반전 스토리! 🍿">
+    <meta property="og:description" content="🚨 청담동 복도 실화부터 로마 백부장 이야기까지... 내 마음속 그어진 선을 깨부수는 3분 에필로그!">
+    <meta property="og:site_name" content="송천교회 고등부 드라마틱 에필로그">
+    <title>드라마틱 에필로그 — 우리 만남은 우연이 아니야</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="epilogue-style.css">
 </head>
 
-<body>
-    <!-- Music Toggle Button -->
-    <button class="music-toggle" id="musicToggle" aria-label="배경음악 토글">
-        <span class="music-icon">🎵</span>
-    </button>
+<body class="new-theme">
 
-    <div class="container">
-        <!-- Hero Opening Section -->
-        <section class="hero-section">
-            <div class="hero-content">
-                <h1 class="hero-title animated-text">
-                    <span class="word">불안해</span>
-                    <span class="word">하지</span>
-                    <span class="word">말고,</span>
-                </h1>
-                <h2 class="hero-subtitle animated-text-delay">
-                    <span class="word-fire">불</span>
-                    <span class="word">안에</span>
-                    <span class="word">있어줘</span>
-                </h2>
-                <p class="hero-meta">2026년 2월 둘째 주 | 출애굽기 3:1-5</p>
-                <div class="scroll-indicator">
-                    <span>↓</span>
+<!-- ===== CINEMATIC OPENING ===== -->
+<section id="opening" onclick="enterSlides()">
+    <div class="stars" id="starsContainer"></div>
+    <div class="gold-line"></div>
+    <div class="opening-scripture">사도행전 10장 24–29절</div>
+    <div class="opening-hero">
+        <div class="opening-label">2026.07.20 &nbsp;·&nbsp; 드라마틱 고등부</div>
+        <h1 class="opening-main" id="mainTitle"></h1>
+        <p class="opening-sub"><strong>베드로 × 고넬료</strong> — 절대 만날 수 없던 두 사람</p>
+        <p class="opening-cta">터치해서 시작하기 ↓</p>
+    </div>
+</section>
+
+<!-- ===== SLIDES ===== -->
+<div id="slides-wrapper" style="display:none">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide-page active" id="slide-1">
+        <div class="slide-inner">
+            <div class="slide-chip">📖 Part 1</div>
+            <h2 class="slide-headline">"견원지간(犬猿之間)"<br><span class="em">당신의 상극은 누구입니까</span></h2>
+
+            <div class="slide-body">
+                <p>개와 원숭이처럼 마주치기만 하면 으르렁대는 사이. 무한도전의 '하와수' 조합처럼, 웃기지만 실제 삶에서 이 선은 훨씬 냉혹합니다.</p>
+                <div class="quote-block">
+                    <p class="quote-text">"같은 낡은 복도를 쓰면서도, 마음속에 그어진 선은 칼같이 뚜렷했어요. 청담동 아파트 한 동 안에서도 <span class="quote-highlight">'아이의 급이 달라진다'</span>는 이야기가 나왔으니까요."</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- Visual Storytelling Section -->
-        <section class="story-section">
-            <h3 class="section-title">오늘의 이야기</h3>
-
-            <div class="story-carousel">
-                <div class="story-slide">
-                    <img src="images/슬라이드59.jpeg" alt="불안해하지 말고" class="story-image">
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드60.jpeg" alt="편의점 바나나 2천원" class="story-image">
-                    <p class="story-caption">편의점 바나나는 2천원</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드61.jpeg" alt="카텔란 바나나 87억" class="story-image">
-                    <p class="story-caption">하지만 작가의 이름이 붙으면 87억</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드67.jpeg" alt="아이패드 구매" class="story-image">
-                    <p class="story-caption">알바비를 털어 산 아이패드</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드68.jpeg" alt="지하철에 두고 내림" class="story-image">
-                    <p class="story-caption">하지만 6개월 만에 잃어버림</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드70.jpeg" alt="깨진 폰" class="story-image">
-                    <p class="story-caption">남은 건 깨진 액정의 낡은 폰</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드80.jpeg" alt="호렙산" class="story-image">
-                    <p class="story-caption">80세 모세, 매일 오르던 호렙산</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드90.jpeg" alt="불타는 가시나무" class="story-image">
-                    <p class="story-caption">하나님의 불은 너를 태워 없애지 않는다</p>
-                </div>
-
-                <div class="story-slide">
-                    <img src="images/슬라이드100.jpeg" alt="하나님 짜리 작품" class="story-image">
-                    <p class="story-caption">여러분은 '하나님 짜리' 작품입니다</p>
-                </div>
+                <p>우리 학교에도, 우리 반에도 이 보이지 않는 선이 있어요. 2천 년 전, 이 선은 훨씬 더 두꺼웠습니다.</p>
             </div>
 
-            <div class="carousel-dots" id="carouselDots"></div>
-        </section>
+            <div class="sep"></div>
 
-        <!-- Summary Section -->
-        <section class="summary-card">
-            <div class="card-header">
-                <span class="icon">📖</span>
-                <h3>오늘의 설교 요약</h3>
-            </div>
-            <div class="card-content">
-                <p class="summary-text">
-                    편의점 바나나가 거장의 손에 붙들리면 87억이 되듯, 우리의 가치는 '재료'가 아니라 '누구의 손에 있느냐'로 결정됩니다.
-                    과거의 영광(아이패드)을 잃어버렸다고 현재(깨진 폰)가 비참해 보이는 건 착각입니다.
-                    세상은 우리를 연료로 태워 재만 남기지만, 하나님은 불타는 가시나무처럼 우리를 소진시키지 않고 함께 영원히 불타오르십니다.
-                    <strong>불안해하지 말고, 하나님의 '불 안(In the Fire)'으로 들어가세요.</strong>
-                </p>
-                <div class="key-message">
-                    <p class="message-icon">💡</p>
-                    <p class="message-text">"여러분은 1,500원짜리 바나나가 아니라,<br>하나님의 손에 붙들린 '하나님 짜리' 작품입니다!"</p>
+            <div class="reflection-section">
+                <p class="reflection-question">🤔 내 마음속에 "절대 못 섞인다"고 생각하는 선이 있다면?</p>
+                <div class="reflection-options" id="refl-1">
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">👥</span><span>특정 그룹/무리와의 벽</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">💢</span><span>오래된 갈등 관계</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">🏠</span><span>가족 사이의 보이지 않는 벽</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">🙈</span><span>"나는 저 자리엔 못 가"라는 스스로의 선</span>
+                    </button>
+                </div>
+                <div class="refl-response" id="refl-1-response">
+                    <p>그 선이 무엇이든, 오늘 말씀이 도전합니다. <span class="response-em">하나님은 그 선을 먼저 넘어오셨습니다.</span></p>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <!-- Question Section -->
-        <section class="question-card">
-            <div class="card-header">
-                <span class="icon">💬</span>
-                <h3>오늘의 식탁 질문</h3>
+    <!-- SLIDE 2 -->
+    <div class="slide-page" id="slide-2">
+        <div class="slide-inner">
+            <div class="slide-chip">👤 두 주인공</div>
+            <h2 class="slide-headline">절대 만날 수 없던<br><span class="em">두 사람의 거리</span></h2>
+
+            <div class="slide-body">
+                <p>베드로 — 갈릴리 어부, 유대인 교회의 리더. 이방인 근처엔 얼씬도 않던 사람.</p>
+                <p>고넬료 — 로마 점령군 백부장. 일제강점기 조선 땅의 일본군 장교 같은 존재.</p>
             </div>
-            <div class="card-content">
-                <div class="question-box">
-                    <p class="question-text">
-                        "요즘 가장 불안하거나 걱정되는 일이 있니?<br>
-                        그 상황에서 하나님이 함께하신다면<br>
-                        어떻게 달라질 것 같아?"
-                    </p>
+
+            <p class="tap-hint">👇 카드를 탭해서 거리의 진실을 확인하세요</p>
+            <div class="distance-cards">
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">50km</div><div class="dist-label">욥바 → 가이사랴<br>물리적 거리</div></div>
+                    <div class="back"><div class="dist-reveal">걸어서 이틀이면 갔겠죠</div><div class="dist-sub">그런데 마음의 거리는?</div></div>
                 </div>
-                <p class="question-tip">
-                    💡 <strong>대화 팁:</strong> 먼저 부모님의 불안한 경험을 나누면 자녀도 마음을 열기 쉬워요.
-                </p>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">10km</div><div class="dist-label">남북 이산가족의<br>휴전선 거리</div></div>
+                    <div class="back"><div class="dist-reveal">단 한 번도<br>못 건너신 분들이 있습니다</div><div class="dist-sub">표면적으론 짧아도</div></div>
+                </div>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">160km</div><div class="dist-label">청주 → 휴전선<br>F-35 기준</div></div>
+                    <div class="back"><div class="dist-reveal">마하 1.6, 단 5분</div><div class="dist-sub">거리는 상대적입니다</div></div>
+                </div>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">∞</div><div class="dist-label">유대인 ↔ 이방인<br>마음의 거리</div></div>
+                    <div class="back"><div class="dist-reveal">신앙의 규칙으로<br>굳어진 벽</div><div class="dist-sub">그래서 이 만남이 기적입니다</div></div>
+                </div>
             </div>
-        </section>
 
-        <!-- Prayer Section -->
-        <section class="prayer-card">
-            <div class="card-header">
-                <span class="icon">🙏</span>
-                <h3>자녀(친구) 축복 기도문</h3>
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:28</div>
+                <div class="verse-text">"유대아 사람에게는 다른 민족 사람과 어울리거나 그 집에 찾아가는 것이 금지되어 있습니다. 그러나 나에게 하나님이 보여 주셨습니다."</div>
             </div>
-            <div class="card-content">
-                <div class="prayer-box">
-                    <p class="prayer-instruction">(자녀의 이름을 넣어 읽어주세요)</p>
-                    <div class="prayer-text">
-                        <p>
-                            하나님, <span class="name-placeholder">[이름]</span>을/를 위해 기도합니다.
-                        </p>
-                        <p>
-                            때로는 이 아이가 편의점 떨이 바나나처럼 초라하게 느껴질 때가 있어요. 성적이 기대에 못 미치고, 관계가 어렵고, 미래가 불확실할 때요.
-                        </p>
-                        <p>
-                            하지만 하나님, 이 아이의 가치는 성과나 조건이 아니라, 하나님의 손에 붙들려 있다는 사실에서 나온다는 것을 기억하게 해주세요. 하나님은 이 아이를 소진시키는 분이
-                            아니라, 함께 영원히 불타오르시는 분이에요.
-                        </p>
-                        <p>
-                            이 아이가 서 있는 그곳이 하나님이 임재하시는 거룩한 땅임을 알게 해주세요. 불안해하지 않고, 하나님의 불 안에 머물게 해주세요. 그래서 이 세상이 감당할 수 없는
-                            빛으로 타오르게 해주세요.
-                        </p>
-                        <p class="prayer-closing">
-                            하나님의 사랑이 오늘도 이 아이를 감싸 안기를 기도해요.<br>
-                            예수님의 이름으로 기도합니다. 아멘.
-                        </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-page" id="slide-3">
+        <div class="slide-inner">
+            <div class="slide-chip">🙇 고넬료의 실수</div>
+            <h2 class="slide-headline">첫인사부터 실수했어요<br><span class="em">그래도 괜찮았습니다</span></h2>
+
+            <div class="slide-body">
+                <p>로마 백부장이 유대 어부 앞에 무릎 꿇고 절을 했습니다. 신분도, 체면도 다 내려놓은 거예요. 방향은 틀렸지만, 그 안에 담긴 마음은 진짜였습니다.</p>
+            </div>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:26</div>
+                <div class="verse-text">"일어나세요! 나 자신도 한낱 사람입니다!"</div>
+            </div>
+
+            <div class="quote-block">
+                <p class="quote-text">노숙인 예배 중에 술 취한 분이 난동을 부렸을 때, 목사님은 참다 참다 이렇게 기도했대요. <span class="quote-highlight">"주님… 저기 저놈 자식 좀 용서해주세요."</span> 그랬더니 그분이 뚝 멈추고 맨 앞자리에 앉았습니다.</p>
+            </div>
+
+            <div class="slide-body">
+                <p>하나님은 <span class="keyword">완벽하게 다 갖춰서 오는 사람</span>보다 <span class="keyword">서툴러도 진심으로 다가오려는 사람</span>을 더 기뻐하세요.</p>
+            </div>
+
+            <div class="reflection-section" style="margin-top:1.2rem">
+                <p class="reflection-question">💭 "아직 신앙이 부족해서" 하나님 앞에 망설인 적 있나요?</p>
+                <div class="reflection-options" id="refl-2">
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">😬</span><span>기도가 너무 어설픈 것 같아서</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">📖</span><span>성경을 잘 몰라서 자신이 없었어요</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">🤐</span><span>과거 때문에 하나님 앞에 서기 민망해서</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">✅</span><span>그냥 바로 나아갔어요</span>
+                    </button>
+                </div>
+                <div class="refl-response" id="refl-2-response">
+                    <p>고넬료도 그랬어요. 첫인사부터 틀렸지만 — <span class="response-em">하나님은 그 서툰 발걸음을 외면하지 않으셨습니다.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-page" id="slide-4">
+        <div class="slide-inner">
+            <div class="slide-chip">✝️ 핵심 선언</div>
+            <h2 class="slide-headline">십자가 앞에서<br><span class="em">자격 논쟁은 사라집니다</span></h2>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:34–35</div>
+                <div class="verse-text">"참으로 나는 깨닫고 있습니다. 하나님은 겉모습을 보고 차별하시는 분이 아닙니다. 어느 민족에 속하든 하나님을 두려워하고 정의로운 일을 하는 사람은 하나님이 받아 주십니다."</div>
+            </div>
+
+            <div class="slide-body">
+                <p>성적으로, 인기로, 팔로워 수로 사람을 줄 세우지 않으신다는 거예요. 반에서 제일 잘나가는 애나, 존재감 없이 조용히 있는 애나, <span class="keyword">하나님 앞에서 완전히 똑같습니다.</span></p>
+            </div>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:43</div>
+                <div class="verse-text">"그분을 믿는 사람은 모두 그분의 이름을 힘입어 죄 용서를 받는다."</div>
+            </div>
+
+            <div class="quote-block">
+                <p class="quote-text"><span class="quote-highlight">"다"</span> — 유대인이든 이방인이든, 백부장이든 어부든, 자격이 있든 없든. 십자가 앞에서는 자격 논쟁 자체가 사라집니다. 애초에 누구도 스스로는 자격이 없었으니까요.</p>
+            </div>
+
+            <div class="slide-body">
+                <p>2002년 월드컵, 박지성이 골을 넣는 순간 처음 보는 아저씨에게 그냥 안겼어요. 그날 온 나라가 하나였습니다. 공 하나 때문에.</p>
+                <p><span class="keyword">십자가</span>는 그보다 훨씬 강력하게 우리를 하나로 만듭니다. 2천 년 전이나 지금이나 똑같이요.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide-page" id="slide-5">
+        <div class="slide-inner">
+            <div class="slide-chip">💬 식탁에서</div>
+            <h2 class="slide-headline">이번 주 한 발짝,<br><span class="em">선 너머로</span></h2>
+
+            <div class="dinner-question">
+                <div class="dinner-q-label">🍽️ 오늘의 식탁 질문</div>
+                <p class="dinner-q-text">"지금 내 마음속에 '쟤랑은 절대 안 돼'라고 그어놓은 선이 있어? 그 선 너머로 딱 한 발짝 내딛는다면, 어떤 행동일까?"</p>
+                <p class="dinner-q-tip">💡 먼저 어른이 자신의 경험을 솔직하게 나누면 아이도 마음을 열기 쉬워요.</p>
+            </div>
+
+            <div class="pledge-section">
+                <div class="pledge-title">✍️ 이번 주 나의 한 발짝</div>
+                <div class="pledge-lines" id="pledgeLines">
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">먼저 인사를 건네겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">마음속 미움 하나를 내려놓겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">나를 불편하게 하는 그 사람을 위해 기도하겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">주님을 의지하며 할 수 없음을 인정하겠습니다</div>
                     </div>
                 </div>
+                <div class="pledge-counter" id="pledgeCounter">0 / 4 선택됨</div>
             </div>
-        </section>
 
-        <!-- Commitment Section -->
-        <section class="commitment-card">
-            <div class="card-header">
-                <span class="icon">✍️</span>
-                <h3>나의 다짐</h3>
-            </div>
-            <div class="card-content">
-                <div class="commitment-box">
-                    <p class="commitment-text">
-                        이번 주, 나는 불안해하지 않고<br>
-                        하나님의 불 안에 머물겠습니다.<br>
-                        내 가치는 성과가 아니라<br>
-                        하나님의 손에 있음을 기억하겠습니다.<br>
-                        오늘 하루, 하나님과 함께<br>
-                        불타오르는 삶을 살겠습니다.
-                    </p>
+            <div class="prayer-card-box">
+                <div class="dinner-q-label" style="margin-bottom:0.8rem">🙏 축복 기도</div>
+                <input class="prayer-name-input" id="prayerNameInput" type="text" placeholder="기도받을 사람 이름을 입력하세요" oninput="updatePrayerName(this.value)">
+                <div class="prayer-body-text">
+                    하나님, <span class="prayer-name-display" id="prayerNameDisplay">[이름]</span>을/를 위해 기도합니다.<br><br>
+                    이 아이 마음속에 그어진 선들을 아십니다. 혼자서는 넘을 수 없는 벽들도요.<br><br>
+                    베드로가 평생 지켜온 규칙을 내려놓고 고넬료의 집에 걸어 들어갔던 것처럼, <span class="prayer-name-display" id="prayerNameDisplay2">[이름]</span>도 주님을 의지해 그 한 발짝을 내딛게 해주세요.<br><br>
+                    우리 만남은 우연이 아니었습니다. 하나님이 바라셨습니다.<br><br>
+                    예수님의 이름으로 기도합니다. 아멘.
                 </div>
             </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="card-footer">
-            <button class="action-btn share-btn" id="shareBtn">
-                <span class="btn-icon">📤</span>
-                <span class="btn-text">공유하기</span>
-            </button>
-            <button class="action-btn copy-btn" id="copyBtn">
-                <span class="btn-icon">📋</span>
-                <span class="btn-text">복사하기</span>
-            </button>
-            <p class="footer-text">송천교회 고등부 | 매주 평일 저녁 발송</p>
-        </footer>
+        </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <span id="toastMessage">복사되었습니다!</span>
+    <!-- SLIDE FINAL -->
+    <div class="slide-page slide-final-page" id="slide-final">
+        <div class="slide-inner">
+            <div class="final-verse">
+                <div class="big-text">우리 만남은<br><span class="gold-text">우연이 아니야</span></div>
+                <div class="final-verse-ref">— 사도행전 10:24–43</div>
+            </div>
+
+            <div class="final-quote-block">
+                <p class="final-quote-text">하나될 수 없어 보이는 우리 모두를<br>예수님이 먼저 하나되게 하셨습니다.<br><span class="final-quote-em">예수님은 승리하셨습니다.</span></p>
+            </div>
+
+            <p class="final-body-text">오늘 은혜 위에 서 있는 우리도, 그 사랑의 은혜를 충분히 누리며, 이제 누군가에게 그 은혜를 흘려보내는 사람이 되기를 축복합니다.</p>
+
+            <div class="share-row">
+                <button class="share-btn share-btn-primary" onclick="handleShare()">📤 공유하기</button>
+                <button class="share-btn share-btn-secondary" onclick="handleCopy()">📋 복사하기</button>
+            </div>
+
+            <p class="footer-brand">송천교회 고등부 · 드라마틱 에필로그</p>
+        </div>
     </div>
 
-    <!-- Script -->
-    <script src="epilogue-script.js"></script>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-bar" id="navBar">
+    <div class="nav-inner">
+        <button class="nav-btn nav-prev" id="prevBtn" onclick="navigate(-1)">← 이전</button>
+        <span class="nav-counter" id="navCounter">1 / 6</span>
+        <button class="nav-btn nav-next" id="nextBtn" onclick="navigate(1)">다음 →</button>
+    </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="epilogue-script.js"></script>
 </body>
-
 </html>

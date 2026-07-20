@@ -3,316 +3,1236 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="비행청소년 - 송천교회 고등부 설교 리와인드">
-    <title>비행(飛行)청소년: 날아오르다</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="🚨 '너랑 나는 급이 달라' 50km 너머 절대 안 섞인다던 두 사람의 반전 스토리! 3분 드라마틱 에필로그 🍿">
+    
+    <!-- Open Graph (카카오톡 미리보기 카드 후킹) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🔥 절대 안 섞인다던 두 사람의 50km 반전 스토리! 🍿">
+    <meta property="og:description" content="🚨 청담동 복도 실화부터 로마 백부장 이야기까지... 내 마음속 그어진 선을 깨부수는 3분 에필로그!">
+    <meta property="og:site_name" content="송천교회 고등부 드라마틱 에필로그">
+    <title>드라마틱 에필로그 — 우리 만남은 우연이 아니야</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Nanum+Pen+Script&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+/* ===== CSS Variables ===== */
+:root {
+    --navy: #0A1628;
+    --deep-blue: #112240;
+    --royal-blue: #1E3A5F;
+    --accent-gold: #C9A84C;
+    --accent-rose: #E8604C;
+    --text-light: #F0F4F8;
+    --text-muted: #A0AEBF;
+    --white: #FFFFFF;
+    --soft-bg: #F7F9FC;
+    --card-border: #E8ECF2;
+    --font-main: 'Noto Sans KR', sans-serif;
+    --font-serif: 'Nanum Myeongjo', serif;
+}
 
-    <!-- AOS Library for Scroll Animations -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
 
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css">
+html { 
+    scroll-behavior: smooth; 
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--navy);
+    color: var(--text-light);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+/* ===== CINEMATIC OPENING ===== */
+#opening {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #000000 0%, #0A1628 60%, #112240 100%);
+    padding: 1.5rem 1.2rem;
+    cursor: pointer;
+}
+
+.stars { position: absolute; inset: 0; z-index: 0; }
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.gold-line {
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: expandLine 1.2s ease-out 0.3s forwards;
+    z-index: 1;
+}
+
+@keyframes expandLine { to { width: 85%; } }
+
+.opening-scripture {
+    position: absolute;
+    top: max(24px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInDown 0.8s ease-out 0.5s forwards;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.opening-hero {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.opening-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.8s forwards;
+    margin-bottom: 1.2rem;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.opening-main {
+    font-size: clamp(2.1rem, 9.5vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+}
+
+.opening-main .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px) rotate(-8deg);
+    animation: charReveal 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes charReveal {
+    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.opening-main .gold-char { color: var(--accent-gold); }
+
+.opening-sub {
+    font-size: clamp(0.9rem, 3.8vw, 1.25rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 2.0s forwards;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+}
+
+.opening-sub strong { color: var(--text-light); font-weight: 700; }
+
+.opening-cta {
+    margin-top: 2.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 1s ease-out 2.6s forwards, ctaPulse 2s ease-in-out 3.6s infinite;
+    text-transform: uppercase;
+}
+
+@keyframes ctaPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* ===== SLIDES ===== */
+#slides-wrapper { 
+    background: var(--soft-bg); 
+    min-height: 100vh;
+    min-height: 100dvh; 
+}
+
+.slide-page {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+    animation: slideFadeIn 0.45s ease-out;
+}
+
+.slide-page.active { display: flex; }
+
+@keyframes slideFadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose));
+    transition: width 0.4s ease;
+    z-index: 1000;
+}
+
+.slide-inner {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.8rem 1.2rem calc(6.5rem + env(safe-area-inset-bottom, 20px));
+    flex: 1;
+}
+
+.slide-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--royal-blue);
+    color: var(--accent-gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.slide-headline {
+    font-size: clamp(1.45rem, 5.2vw, 2.05rem);
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--navy);
+    margin-bottom: 1.1rem;
+    letter-spacing: -0.02em;
+}
+
+.slide-headline .em { color: var(--royal-blue); }
+
+.slide-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #3A4A5C;
+}
+
+.slide-body p { margin-bottom: 1rem; }
+.slide-body p:last-child { margin-bottom: 0; }
+
+.quote-block {
+    background: linear-gradient(135deg, var(--navy), var(--deep-blue));
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 0 12px 12px 0;
+    padding: 1.1rem 1.25rem;
+    margin: 1.1rem 0;
+    color: var(--text-light);
+}
+
+.quote-block .quote-text {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 0;
+}
+
+.quote-block .quote-highlight { color: var(--accent-gold); font-weight: 700; }
+
+.verse-block {
+    background: var(--soft-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.1rem 0;
+}
+
+.verse-reference {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.verse-text {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.82;
+    color: var(--navy);
+}
+
+.keyword {
+    display: inline;
+    background: rgba(30, 58, 95, 0.12);
+    color: var(--royal-blue);
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+}
+
+.sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    margin: 1.2rem 0;
+}
+
+/* ===== INTERACTIVE: Distance cards ===== */
+.distance-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin: 1.1rem 0;
+}
+
+.dist-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dist-card:hover { border-color: var(--accent-gold); transform: translateY(-2px); }
+
+.dist-card.flipped {
+    background: var(--navy);
+    border-color: var(--accent-gold);
+}
+
+.dist-card .back { display: none; width: 100%; }
+.dist-card.flipped .front { display: none; }
+.dist-card.flipped .back { display: block; }
+
+.dist-number {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--royal-blue);
+    line-height: 1;
+}
+
+.dist-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.35; }
+
+.dist-reveal {
+    font-size: 0.82rem;
+    color: var(--accent-gold);
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.dist-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+.tap-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    animation: ctaPulse 2s ease-in-out infinite;
+}
+
+/* ===== INTERACTIVE: Reflection ===== */
+.reflection-section { margin: 1.1rem 0; }
+
+.reflection-question {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    line-height: 1.55;
+}
+
+.reflection-options { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.refl-option {
+    background: white;
+    border: 2px solid var(--card-border);
+    border-radius: 10px;
+    padding: 0.8rem 0.95rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    font-size: 0.88rem;
+    color: var(--navy);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-family: var(--font-main);
+}
+
+.refl-option .opt-icon { font-size: 1.15rem; flex-shrink: 0; }
+.refl-option:hover { border-color: var(--accent-gold); transform: translateX(3px); }
+.refl-option.selected { background: var(--navy); border-color: var(--accent-gold); color: var(--text-light); }
+
+.refl-response {
+    background: linear-gradient(135deg, var(--deep-blue), var(--royal-blue));
+    border-radius: 12px;
+    padding: 1.05rem 1.2rem;
+    margin-top: 0.85rem;
+    display: none;
+    animation: slideFadeIn 0.4s ease;
+}
+
+.refl-response.visible { display: block; }
+
+.refl-response p {
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.refl-response .response-em { color: var(--accent-gold); font-weight: 700; }
+
+/* ===== INTERACTIVE: Pledge ===== */
+.pledge-section {
+    background: linear-gradient(135deg, var(--navy), var(--deep-blue));
+    border-radius: 16px;
+    padding: 1.35rem 1.2rem;
+    margin: 1.1rem 0;
+    border: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.pledge-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+}
+
+.pledge-lines { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.pledge-line {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    user-select: none;
+}
+
+.pledge-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(201, 168, 76, 0.45);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
+    font-size: 0.8rem;
+    color: transparent;
+    background: transparent;
+}
+
+.pledge-line.checked .pledge-check {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--navy);
+}
+
+.pledge-text { font-size: 0.87rem; color: var(--text-light); line-height: 1.45; }
+
+.pledge-counter {
+    margin-top: 0.9rem;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.pledge-counter.complete { color: var(--accent-gold); font-weight: 700; }
+
+/* ===== INTERACTIVE: Prayer ===== */
+.prayer-card-box {
+    background: var(--soft-bg);
+    border-radius: 16px;
+    padding: 1.3rem 1.1rem;
+    border: 1px solid var(--card-border);
+    margin: 1.1rem 0;
+}
+
+.dinner-q-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.prayer-name-input {
+    width: 100%;
+    background: white;
+    border: 2px solid var(--card-border);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-top: 0.5rem;
+}
+
+.prayer-name-input:focus { border-color: var(--accent-gold); }
+.prayer-name-input::placeholder { color: var(--text-muted); }
+
+.prayer-body-text {
+    font-family: var(--font-serif);
+    font-size: 0.91rem;
+    line-height: 1.95;
+    color: var(--navy);
+}
+
+.prayer-name-display {
+    color: var(--royal-blue);
+    font-weight: 700;
+    background: rgba(30,58,95,0.1);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+}
+
+/* ===== Dinner Question ===== */
+.dinner-question {
+    background: white;
+    border-radius: 16px;
+    padding: 1.3rem 1.1rem;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    margin: 1.1rem 0;
+    border-left: 4px solid var(--accent-gold);
+}
+
+.dinner-q-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.55;
+    margin: 0.5rem 0 0.65rem;
+}
+
+.dinner-q-tip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    background: var(--soft-bg);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+}
+
+/* ===== FINAL SLIDE ===== */
+.slide-final-page {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--deep-blue) 100%) !important;
+}
+
+.slide-final-page .slide-inner { background: transparent; }
+.slide-final-page .slide-headline { color: var(--text-light); }
+
+.final-verse { text-align: center; margin: 1.3rem 0 1.6rem; }
+
+.big-text {
+    font-size: clamp(1.7rem, 6.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.25;
+}
+
+.gold-text { color: var(--accent-gold); }
+
+.final-verse-ref {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-top: 0.6rem;
+}
+
+.final-quote-block {
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    padding: 1.25rem 1rem;
+    margin: 1.1rem 0;
+}
+
+.final-quote-text {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.final-quote-em { color: var(--accent-gold); font-weight: 700; }
+
+.final-body-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(240,244,248,0.75);
+    margin-top: 0.9rem;
+}
+
+.share-row {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+.share-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-main);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.share-btn-primary { background: var(--accent-gold); color: var(--navy); }
+.share-btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: var(--text-light);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.share-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.footer-brand {
+    text-align: center;
+    font-size: 0.72rem;
+    color: rgba(160,174,191,0.5);
+    margin-top: 1.8rem;
+    letter-spacing: 0.08em;
+}
+
+/* ===== NAV BAR ===== */
+.nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 0.8rem 1.2rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+    display: none;
+}
+
+.nav-bar.visible { display: block; }
+
+.nav-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font-main);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-prev {
+    background: rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    max-width: 76px;
+}
+
+.nav-prev:hover:not(:disabled) {
+    background: rgba(255,255,255,0.15);
+    color: var(--text-light);
+}
+
+.nav-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.nav-next {
+    background: linear-gradient(135deg, var(--accent-gold), #B8912A);
+    color: var(--navy);
+    flex: 1;
+}
+
+.nav-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
+
+.nav-counter {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    min-width: 38px;
+}
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: calc(85px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--navy);
+    color: white;
+    padding: 0.65rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 2000;
+    white-space: nowrap;
+    border: 1px solid rgba(201,168,76,0.35);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Extra small mobile screen protection */
+@media (max-width: 375px) {
+    .slide-inner { padding: 1.5rem 1rem calc(6rem + env(safe-area-inset-bottom, 20px)); }
+    .opening-main { font-size: 2.1rem; }
+    .big-text { font-size: 1.6rem; }
+    .dist-card { padding: 0.8rem 0.5rem; min-height: 88px; }
+    .dist-number { font-size: 1.4rem; }
+    .dist-label { font-size: 0.68rem; }
+    .refl-option { padding: 0.75rem 0.8rem; font-size: 0.84rem; }
+}
+
+</style>
 </head>
 
-<body>
-    <!-- Hidden YouTube Player -->
-    <div id="youtube-player" style="display:none;"></div>
+<body class="new-theme">
 
-    <!-- Music Toggle Button -->
-    <button id="music-toggle" class="music-toggle" aria-label="배경음악 토글">
-        <svg class="music-icon music-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-        </svg>
-        <svg class="music-icon music-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <line x1="1" y1="1" x2="23" y2="23"></line>
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-        </svg>
-    </button>
+<!-- ===== CINEMATIC OPENING ===== -->
+<section id="opening" onclick="enterSlides()">
+    <div class="stars" id="starsContainer"></div>
+    <div class="gold-line"></div>
+    <div class="opening-scripture">사도행전 10장 24–29절</div>
+    <div class="opening-hero">
+        <div class="opening-label">2026.07.20 &nbsp;·&nbsp; 드라마틱 고등부</div>
+        <h1 class="opening-main" id="mainTitle"></h1>
+        <p class="opening-sub"><strong>베드로 × 고넬료</strong> — 절대 만날 수 없던 두 사람</p>
+        <p class="opening-cta">터치해서 시작하기 ↓</p>
+    </div>
+</section>
 
-    <!-- Intro Section -->
-    <header class="hero-section">
-        <div class="container">
-            <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
-                <span class="sermon-date">2026.02.16 | 송천교회 고등부</span>
-                <h1 class="main-title">
-                    <span class="block">우리는</span>
-                    <span class="highlight">비행청소년</span>
-                    <span class="block">입니다</span>
-                </h1>
-                <p class="main-subtitle">출애굽기 19:1-6</p>
-            </div>
-            <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
-                <img src="images/슬라이드1.png" alt="송천고등학교 겨울 풍경">
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="arrow">↓</div>
-        </div>
-    </header>
+<!-- ===== SLIDES ===== -->
+<div id="slides-wrapper" style="display:none">
 
-    <!-- Greeting Section -->
-    <section class="section greeting-section">
-        <div class="container">
-            <div class="greeting-card" data-aos="fade-up">
-                <div class="image-wrapper">
-                    <img src="images/슬라이드2.png" alt="새해 인사">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide-page active" id="slide-1">
+        <div class="slide-inner">
+            <div class="slide-chip">📖 Part 1</div>
+            <h2 class="slide-headline">"견원지간(犬猿之間)"<br><span class="em">당신의 상극은 누구입니까</span></h2>
+
+            <div class="slide-body">
+                <p>개와 원숭이처럼 마주치기만 하면 으르렁대는 사이. 무한도전의 '하와수' 조합처럼, 웃기지만 실제 삶에서 이 선은 훨씬 냉혹합니다.</p>
+                <div class="quote-block">
+                    <p class="quote-text">"같은 낡은 복도를 쓰면서도, 마음속에 그어진 선은 칼같이 뚜렷했어요. 청담동 아파트 한 동 안에서도 <span class="quote-highlight">'아이의 급이 달라진다'</span>는 이야기가 나왔으니까요."</p>
                 </div>
-                <div class="greeting-text">
-                    <p class="handwriting">"새해 은혜 많이 받으세요!"</p>
-                    <p>우리 서로 축복하며 시작해볼까요?</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Part 1: Gravity (The Problem) -->
-    <section id="part1" class="section part-gravity">
-        <div class="container">
-            <h2 class="section-heading" data-aos="fade-right">Part 1. 중력의 시간</h2>
-            <p class="section-subheading" data-aos="fade-right" data-aos-delay="100">"우리는 왜 땅에서 괴로운가?"</p>
-
-            <!-- Reality Check -->
-            <div class="story-block" data-aos="fade-up">
-                <div class="image-wrapper">
-                    <img src="images/슬라이드7.png" alt="침대에 누워있는 모습">
-                </div>
-                <div class="text-content">
-                    <h3>작심삼일의 현실</h3>
-                    <p>월요일엔 "갓생 산다!" 비장하게 외쳤지만,<br>오늘 내 모습은 어떤가요?</p>
-                    <p class="highlight-text">침대와 한 몸이 되어 유튜브 숏츠만 3시간째...</p>
-                </div>
+                <p>우리 학교에도, 우리 반에도 이 보이지 않는 선이 있어요. 2천 년 전, 이 선은 훨씬 더 두꺼웠습니다.</p>
             </div>
 
-            <!-- Definition of Flight -->
-            <div class="story-block reverse" data-aos="fade-up">
-                <div class="text-content">
-                    <h3>세상이 말하는 '비행'</h3>
-                    <p class="definition">
-                        <span class="hanja">非行</span> (아닐 비, 행할 행)<br>
-                        어긋난 행동. 나쁜 짓.
-                    </p>
-                    <p>어른들은 말하죠.<br>"너희는 궤도를 이탈했어. 너희는 추락하고 있어."</p>
-                    <p>생산성이 없으면 가치가 없다고 믿게 만드는 세상의 중력.</p>
-                </div>
-                <!-- Productivity / Egypt Image -->
-                <div class="image-wrapper">
-                    <img src="images/슬라이드15.png" alt="이집트 노예 생활">
-                </div>
-            </div>
+            <div class="sep"></div>
 
-            <div class="message-box dark" data-aos="zoom-in">
-                <p>혹시 스스로에게 이렇게 말하고 있진 않나요?</p>
-                <p class="impact-text">"나는 날개가 꺾인 것 같아.<br>나는 쓸모가 없어."</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Scripture Section -->
-    <section class="section scripture-section">
-        <div class="container">
-            <div class="scripture-card" data-aos="fade-up">
-                <div class="scripture-header">📖 출애굽기 19:4</div>
-                <div class="scripture-body">
-                    <p>
-                        "너희는 내가 이집트를 어떻게 했는지 보았다.<br>
-                        너희를 <span class="accent">독수리 날개</span>에 태워<br>
-                        나에게 데려온 것도 보았다."
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Part 2: Flight (The Grace) -->
-    <section id="part2" class="section part-flight">
-        <div class="container">
-            <h2 class="section-heading light" data-aos="fade-right">Part 2. 비상의 시간</h2>
-            <p class="section-subheading light" data-aos="fade-right" data-aos-delay="100">"폭풍은 우리를 위해 분다"</p>
-
-            <!-- Albatross Story 1: The Foolish Bird -->
-            <div class="story-block" data-aos="fade-up">
-                <div class="image-wrapper">
-                    <img src="images/슬라이드22.png" alt="알바트로스: 바보새">
-                </div>
-                <div class="text-content light-text">
-                    <h3>바보새, 알바트로스</h3>
-                    <p>땅에서는 뒤뚱거리고 잘 넘어집니다.<br>사람들은 '바보새'라고 불렀죠.</p>
-                    <p>하지만 하나님은 이 새를 실패작이라 부르지 않으셨습니다.</p>
-                </div>
-            </div>
-
-            <!-- Albatross Story 2: Flight in the Storm -->
-            <div class="story-block reverse" data-aos="fade-up">
-                <div class="text-content light-text">
-                    <h3>폭풍을 기다리는 이유</h3>
-                    <p>다른 새들이 폭풍을 피해 숨을 때,<br>알바트로스는 폭풍을 향해 날개를 폅니다.</p>
-                    <p class="highlight-text">"폭풍은 나를 넘어뜨리는 힘이 아니라,<br>나를 가장 높이 띄워 올릴 엔진이다."</p>
-                </div>
-                <div class="image-wrapper">
-                    <img src="images/슬라이드28.png" alt="폭풍 속을 나는 알바트로스">
-                </div>
-            </div>
-
-            <!-- Albatross Story 3: Designed for the Sky -->
-            <div class="story-block" data-aos="fade-up">
-                <div class="image-wrapper">
-                    <img src="images/슬라이드27.png" alt="거대한 날개를 펼친 알바트로스">
-                </div>
-                <div class="text-content light-text">
-                    <h3>하늘을 위해 설계된 너</h3>
-                    <p>땅에서 뒤뚱거리던 너의 긴 날개는<br>애초에 이 좁은 땅을 위해 지어진 것이 아닙니다.</p>
-                    <p class="impact-text" style="color: #0284C7;">"너는 저 거대한 하늘을 위해 설계되었다."</p>
-                </div>
-            </div>
-
-            <div class="flight-message" data-aos="zoom-in-up">
-                <p class="intro">하나님이 말씀하십니다.</p>
-                <blockquote>
-                    "너를 힘들게 하려고 불어오는 바람이 아니야.<br>
-                    <span class="highlight">너를 날아오르게 할 은혜의 바람이야.</span>"
-                </blockquote>
-            </div>
-
-            <!-- Money Illusion -->
-            <div class="story-block reverse" data-aos="fade-up">
-                <div class="text-content light-text">
-                    <h3>구겨진 5만원의 가치</h3>
-                    <p>돈이 구겨지고 밟힌다고 가치가 떨어지나요?</p>
-                    <p>오늘 하루 좀 바보같이 살았더라도,<br>성적이 떨어지고 실수를 했더라도.</p>
-                    <p class="highlight-text">하나님이 찍으신 '내 보물(세굴라)'이라는 도장은<br>절대 지워지지 않습니다.</p>
-                </div>
-                <div class="image-wrapper">
-                    <img src="images/슬라이드29.png" alt="5만원권 지폐">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Part 3: Conclusion (Segullah) -->
-    <section id="part3" class="section part-treasure">
-        <div class="container">
-            <div class="treasure-box" data-aos="zoom-in">
-                <div class="image-wrapper full-width">
-                    <img src="images/슬라이드30.png" alt="세굴라: 나의 보물">
-                </div>
-                <div class="content">
-                    <h2 class="final-title">세굴라 (Segullah)</h2>
-                    <p class="subtitle">"나의 특별한 보물"</p>
-                    <div class="divider"></div>
-                    <p class="final-message">
-                        우리는 궤도를 이탈한 <span class="strike">비행(非行)</span> 청소년이 아닙니다.<br>
-                        하나님의 은혜를 타고 날아오를<br>
-                        <span class="flight-text">비행(飛行) 청소년</span>입니다.
-                    </p>
-                </div>
-            </div>
-
-            <div class="call-to-action" data-aos="fade-up" data-aos-delay="300">
-                <p>이번 한 주, 바람이 불 때마다 기억하세요.</p>
-                <div class="slogan-box">
-                    <p>"나는 땅 위의 바보새가 아니다!"</p>
-                    <p>"나는 하나님과 함께 날아오를 비행 청소년이다!"</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Part 4: Interactive Ending -->
-    <section id="part-ending" class="section part-ending">
-        <div class="container">
-            <!-- Small Talk -->
-            <div class="ending-card small-talk" data-aos="fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">🗣️ 하브루타 나눔</h3>
-                    <p class="card-desc">부모님, 선생님, 친구와 함께 나눠보세요.</p>
-                </div>
-                <ul class="question-list">
-                    <li>
-                        <span class="q-icon">Q1.</span>
-                        <p>내가 생각하는 나의 <strong>'가장 바보 같은 모습'</strong>은 무엇인가요? (땅에서의 모습)</p>
-                    </li>
-                    <li>
-                        <span class="q-icon">Q2.</span>
-                        <p>반대로 하나님이 나에게 주신 <strong>'긴 날개'</strong>(장점/재능)는 무엇이라고 생각하나요?</p>
-                    </li>
-                    <li>
-                        <span class="q-icon">Q3.</span>
-                        <p>최근 내 삶에 불어온 <strong>'바람'</strong>(힘든 일)은 무엇이었나요? 그것이 나를 어떻게 날게 할까요?</p>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Blessing Prayer -->
-            <div class="ending-card prayer-card" data-aos="fade-up" data-aos-delay="200">
-                <h3 class="card-title">🙏 축복 기도문</h3>
-                <p class="card-desc">큰 소리로 읽으며 서로를 축복해주세요.</p>
-                <div class="prayer-box">
-                    <p>
-                        "사랑하는 <span class="name-placeholder">[이름]</span>아,<br>
-                        너는 땅에 묶인 존재가 아니란다.<br>
-                        <br>
-                        세상이 너를 <span class="highlight">비행(非行)</span> 청소년이라 불러도,<br>
-                        하나님은 너를 <span class="highlight">비행(飛行)</span> 청소년이라 부르셔.<br>
-                        <br>
-                        폭풍이 불어와도 두려워하지 마.<br>
-                        하나님의 은혜가 너의 날개 아래 있단다.<br>
-                        너는 하나님의 보물(세굴라)이야.<br>
-                        축복한다!"
-                    </p>
-                </div>
-            </div>
-
-            <!-- Commitment -->
-            <div class="ending-card commitment-card" data-aos="fade-up" data-aos-delay="400">
-                <h3 class="card-title">✨ 나의 다짐</h3>
-                <p class="card-desc">이번 한 주, 마음 깊이 새길 다짐을 선택하세요.</p>
-                <div id="commitment-options" class="commitment-options">
-                    <button class="commitment-btn" onclick="selectCommitment('🌪️ 바람이 불 때, 숨지 않고 날개를 펴겠습니다!')">
-                        🌪️ 바람이 불 때, 숨지 않고 날개를 펴겠습니다!
+            <div class="reflection-section">
+                <p class="reflection-question">🤔 내 마음속에 "절대 못 섞인다"고 생각하는 선이 있다면?</p>
+                <div class="reflection-options" id="refl-1">
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">👥</span><span>특정 그룹/무리와의 벽</span>
                     </button>
-                    <button class="commitment-btn" onclick="selectCommitment('💎 나는 구겨져도 가치 있는 보물임을 기억하겠습니다!')">
-                        💎 나는 구겨져도 가치 있는 보물임을 기억하겠습니다!
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">💢</span><span>오래된 갈등 관계</span>
                     </button>
-                    <button class="commitment-btn" onclick="selectCommitment('✈️ 내 힘이 아니라 하나님의 은혜를 타고 날겠습니다!')">
-                        ✈️ 내 힘이 아니라 하나님의 은혜를 타고 날겠습니다!
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">🏠</span><span>가족 사이의 보이지 않는 벽</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-1')">
+                        <span class="opt-icon">🙈</span><span>"나는 저 자리엔 못 가"라는 스스로의 선</span>
                     </button>
                 </div>
-                <div id="commitment-display" class="commitment-display" style="display:none;">
-                    <p class="selected-text" id="commitment-text"></p>
-                    <div class="commitment-actions">
-                        <span class="check-icon">아멘! ✔️</span>
-                        <button class="reset-btn" onclick="resetCommitment()">다시 선택하기</button>
+                <div class="refl-response" id="refl-1-response">
+                    <p>그 선이 무엇이든, 오늘 말씀이 도전합니다. <span class="response-em">하나님은 그 선을 먼저 넘어오셨습니다.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-page" id="slide-2">
+        <div class="slide-inner">
+            <div class="slide-chip">👤 두 주인공</div>
+            <h2 class="slide-headline">절대 만날 수 없던<br><span class="em">두 사람의 거리</span></h2>
+
+            <div class="slide-body">
+                <p>베드로 — 갈릴리 어부, 유대인 교회의 리더. 이방인 근처엔 얼씬도 않던 사람.</p>
+                <p>고넬료 — 로마 점령군 백부장. 일제강점기 조선 땅의 일본군 장교 같은 존재.</p>
+            </div>
+
+            <p class="tap-hint">👇 카드를 탭해서 거리의 진실을 확인하세요</p>
+            <div class="distance-cards">
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">50km</div><div class="dist-label">욥바 → 가이사랴<br>물리적 거리</div></div>
+                    <div class="back"><div class="dist-reveal">걸어서 이틀이면 갔겠죠</div><div class="dist-sub">그런데 마음의 거리는?</div></div>
+                </div>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">10km</div><div class="dist-label">남북 이산가족의<br>휴전선 거리</div></div>
+                    <div class="back"><div class="dist-reveal">단 한 번도<br>못 건너신 분들이 있습니다</div><div class="dist-sub">표면적으론 짧아도</div></div>
+                </div>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">160km</div><div class="dist-label">청주 → 휴전선<br>F-35 기준</div></div>
+                    <div class="back"><div class="dist-reveal">마하 1.6, 단 5분</div><div class="dist-sub">거리는 상대적입니다</div></div>
+                </div>
+                <div class="dist-card" onclick="this.classList.toggle('flipped')">
+                    <div class="front"><div class="dist-number">∞</div><div class="dist-label">유대인 ↔ 이방인<br>마음의 거리</div></div>
+                    <div class="back"><div class="dist-reveal">신앙의 규칙으로<br>굳어진 벽</div><div class="dist-sub">그래서 이 만남이 기적입니다</div></div>
+                </div>
+            </div>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:28</div>
+                <div class="verse-text">"유대아 사람에게는 다른 민족 사람과 어울리거나 그 집에 찾아가는 것이 금지되어 있습니다. 그러나 나에게 하나님이 보여 주셨습니다."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-page" id="slide-3">
+        <div class="slide-inner">
+            <div class="slide-chip">🙇 고넬료의 실수</div>
+            <h2 class="slide-headline">첫인사부터 실수했어요<br><span class="em">그래도 괜찮았습니다</span></h2>
+
+            <div class="slide-body">
+                <p>로마 백부장이 유대 어부 앞에 무릎 꿇고 절을 했습니다. 신분도, 체면도 다 내려놓은 거예요. 방향은 틀렸지만, 그 안에 담긴 마음은 진짜였습니다.</p>
+            </div>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:26</div>
+                <div class="verse-text">"일어나세요! 나 자신도 한낱 사람입니다!"</div>
+            </div>
+
+            <div class="quote-block">
+                <p class="quote-text">노숙인 예배 중에 술 취한 분이 난동을 부렸을 때, 목사님은 참다 참다 이렇게 기도했대요. <span class="quote-highlight">"주님… 저기 저놈 자식 좀 용서해주세요."</span> 그랬더니 그분이 뚝 멈추고 맨 앞자리에 앉았습니다.</p>
+            </div>
+
+            <div class="slide-body">
+                <p>하나님은 <span class="keyword">완벽하게 다 갖춰서 오는 사람</span>보다 <span class="keyword">서툴러도 진심으로 다가오려는 사람</span>을 더 기뻐하세요.</p>
+            </div>
+
+            <div class="reflection-section" style="margin-top:1.2rem">
+                <p class="reflection-question">💭 "아직 신앙이 부족해서" 하나님 앞에 망설인 적 있나요?</p>
+                <div class="reflection-options" id="refl-2">
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">😬</span><span>기도가 너무 어설픈 것 같아서</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">📖</span><span>성경을 잘 몰라서 자신이 없었어요</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">🤐</span><span>과거 때문에 하나님 앞에 서기 민망해서</span>
+                    </button>
+                    <button class="refl-option" onclick="selectReflection(this, 'refl-2')">
+                        <span class="opt-icon">✅</span><span>그냥 바로 나아갔어요</span>
+                    </button>
+                </div>
+                <div class="refl-response" id="refl-2-response">
+                    <p>고넬료도 그랬어요. 첫인사부터 틀렸지만 — <span class="response-em">하나님은 그 서툰 발걸음을 외면하지 않으셨습니다.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-page" id="slide-4">
+        <div class="slide-inner">
+            <div class="slide-chip">✝️ 핵심 선언</div>
+            <h2 class="slide-headline">십자가 앞에서<br><span class="em">자격 논쟁은 사라집니다</span></h2>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:34–35</div>
+                <div class="verse-text">"참으로 나는 깨닫고 있습니다. 하나님은 겉모습을 보고 차별하시는 분이 아닙니다. 어느 민족에 속하든 하나님을 두려워하고 정의로운 일을 하는 사람은 하나님이 받아 주십니다."</div>
+            </div>
+
+            <div class="slide-body">
+                <p>성적으로, 인기로, 팔로워 수로 사람을 줄 세우지 않으신다는 거예요. 반에서 제일 잘나가는 애나, 존재감 없이 조용히 있는 애나, <span class="keyword">하나님 앞에서 완전히 똑같습니다.</span></p>
+            </div>
+
+            <div class="verse-block">
+                <div class="verse-reference">사도행전 10:43</div>
+                <div class="verse-text">"그분을 믿는 사람은 모두 그분의 이름을 힘입어 죄 용서를 받는다."</div>
+            </div>
+
+            <div class="quote-block">
+                <p class="quote-text"><span class="quote-highlight">"다"</span> — 유대인이든 이방인이든, 백부장이든 어부든, 자격이 있든 없든. 십자가 앞에서는 자격 논쟁 자체가 사라집니다. 애초에 누구도 스스로는 자격이 없었으니까요.</p>
+            </div>
+
+            <div class="slide-body">
+                <p>2002년 월드컵, 박지성이 골을 넣는 순간 처음 보는 아저씨에게 그냥 안겼어요. 그날 온 나라가 하나였습니다. 공 하나 때문에.</p>
+                <p><span class="keyword">십자가</span>는 그보다 훨씬 강력하게 우리를 하나로 만듭니다. 2천 년 전이나 지금이나 똑같이요.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide-page" id="slide-5">
+        <div class="slide-inner">
+            <div class="slide-chip">💬 식탁에서</div>
+            <h2 class="slide-headline">이번 주 한 발짝,<br><span class="em">선 너머로</span></h2>
+
+            <div class="dinner-question">
+                <div class="dinner-q-label">🍽️ 오늘의 식탁 질문</div>
+                <p class="dinner-q-text">"지금 내 마음속에 '쟤랑은 절대 안 돼'라고 그어놓은 선이 있어? 그 선 너머로 딱 한 발짝 내딛는다면, 어떤 행동일까?"</p>
+                <p class="dinner-q-tip">💡 먼저 어른이 자신의 경험을 솔직하게 나누면 아이도 마음을 열기 쉬워요.</p>
+            </div>
+
+            <div class="pledge-section">
+                <div class="pledge-title">✍️ 이번 주 나의 한 발짝</div>
+                <div class="pledge-lines" id="pledgeLines">
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">먼저 인사를 건네겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">마음속 미움 하나를 내려놓겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">나를 불편하게 하는 그 사람을 위해 기도하겠습니다</div>
+                    </div>
+                    <div class="pledge-line" onclick="togglePledge(this)">
+                        <div class="pledge-check">✓</div>
+                        <div class="pledge-text">주님을 의지하며 할 수 없음을 인정하겠습니다</div>
                     </div>
                 </div>
+                <div class="pledge-counter" id="pledgeCounter">0 / 4 선택됨</div>
+            </div>
+
+            <div class="prayer-card-box">
+                <div class="dinner-q-label" style="margin-bottom:0.8rem">🙏 축복 기도</div>
+                <input class="prayer-name-input" id="prayerNameInput" type="text" placeholder="기도받을 사람 이름을 입력하세요" oninput="updatePrayerName(this.value)">
+                <div class="prayer-body-text">
+                    하나님, <span class="prayer-name-display" id="prayerNameDisplay">[이름]</span>을/를 위해 기도합니다.<br><br>
+                    이 아이 마음속에 그어진 선들을 아십니다. 혼자서는 넘을 수 없는 벽들도요.<br><br>
+                    베드로가 평생 지켜온 규칙을 내려놓고 고넬료의 집에 걸어 들어갔던 것처럼, <span class="prayer-name-display" id="prayerNameDisplay2">[이름]</span>도 주님을 의지해 그 한 발짝을 내딛게 해주세요.<br><br>
+                    우리 만남은 우연이 아니었습니다. 하나님이 바라셨습니다.<br><br>
+                    예수님의 이름으로 기도합니다. 아멘.
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Epilogue / Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>2026 송천교회 고등부</p>
-            <p class="credits">Design by Antigravity</p>
+    <!-- SLIDE FINAL -->
+    <div class="slide-page slide-final-page" id="slide-final">
+        <div class="slide-inner">
+            <div class="final-verse">
+                <div class="big-text">우리 만남은<br><span class="gold-text">우연이 아니야</span></div>
+                <div class="final-verse-ref">— 사도행전 10:24–43</div>
+            </div>
+
+            <div class="final-quote-block">
+                <p class="final-quote-text">하나될 수 없어 보이는 우리 모두를<br>예수님이 먼저 하나되게 하셨습니다.<br><span class="final-quote-em">예수님은 승리하셨습니다.</span></p>
+            </div>
+
+            <p class="final-body-text">오늘 은혜 위에 서 있는 우리도, 그 사랑의 은혜를 충분히 누리며, 이제 누군가에게 그 은혜를 흘려보내는 사람이 되기를 축복합니다.</p>
+
+            <div class="share-row">
+                <button class="share-btn share-btn-primary" onclick="handleShare()">📤 공유하기</button>
+                <button class="share-btn share-btn-secondary" onclick="handleCopy()">📋 복사하기</button>
+            </div>
+
+            <p class="footer-brand">송천교회 고등부 · 드라마틱 에필로그</p>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js"></script>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-bar" id="navBar">
+    <div class="nav-inner">
+        <button class="nav-btn nav-prev" id="prevBtn" onclick="navigate(-1)">← 이전</button>
+        <span class="nav-counter" id="navCounter">1 / 6</span>
+        <button class="nav-btn nav-next" id="nextBtn" onclick="navigate(1)">다음 →</button>
+    </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Stars =====
+(function createStars() {
+    const container = document.getElementById('starsContainer');
+    if (!container) return;
+    for (let i = 0; i < 65; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2.5 + 0.5;
+        star.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(Math.random()*3+2).toFixed(1)}s;--delay:${(Math.random()*4).toFixed(1)}s;`;
+        container.appendChild(star);
+    }
+})();
+
+// ===== Title character animation =====
+(function animateTitle() {
+    const container = document.getElementById('mainTitle');
+    if (!container) return;
+
+    const line1 = '우리 만남은';
+    const line2 = '우연이 아니야';
+    const goldChars = new Set([0, 1, 2]); // "우연이" (line2)
+
+    let delay = 1.0;
+
+    function addLine(text, goldSet) {
+        [...text].forEach((char, i) => {
+            if (char === ' ') {
+                const sp = document.createElement('span');
+                sp.style.display = 'inline-block';
+                sp.style.width = '0.3em';
+                container.appendChild(sp);
+                delay += 0.04;
+                return;
+            }
+            const span = document.createElement('span');
+            span.className = 'char' + (goldSet && goldSet.has(i) ? ' gold-char' : '');
+            span.textContent = char;
+            span.style.animationDelay = delay.toFixed(2) + 's';
+            delay += 0.07;
+            container.appendChild(span);
+        });
+    }
+
+    addLine(line1, null);
+    container.appendChild(document.createElement('br'));
+    addLine(line2, goldChars);
+})();
+
+// ===== Slides navigation =====
+const slideIds = ['slide-1', 'slide-2', 'slide-3', 'slide-4', 'slide-5', 'slide-final'];
+let currentSlide = -1;
+
+function enterSlides() {
+    const opening = document.getElementById('opening');
+    const wrapper = document.getElementById('slides-wrapper');
+    const navBar = document.getElementById('navBar');
+
+    opening.style.transition = 'opacity 0.5s ease';
+    opening.style.opacity = '0';
+
+    setTimeout(() => {
+        opening.style.display = 'none';
+        wrapper.style.display = 'block';
+        navBar.classList.add('visible');
+        currentSlide = 0;
+        showSlide(0);
+    }, 500);
+}
+
+function showSlide(index) {
+    slideIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', i === index);
+    });
+    updateNav();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigate(dir) {
+    const next = currentSlide + dir;
+    if (next < 0 || next >= slideIds.length) return;
+    currentSlide = next;
+    showSlide(currentSlide);
+}
+
+function updateNav() {
+    const prev = document.getElementById('prevBtn');
+    const next = document.getElementById('nextBtn');
+    const counter = document.getElementById('navCounter');
+
+    if (prev) prev.disabled = (currentSlide === 0);
+    if (counter) counter.textContent = `${currentSlide + 1} / ${slideIds.length}`;
+
+    if (next) {
+        if (currentSlide === slideIds.length - 1) {
+            next.textContent = '처음으로 ↺';
+            next.onclick = () => { currentSlide = 0; showSlide(0); };
+        } else {
+            next.textContent = '다음 →';
+            next.onclick = () => navigate(1);
+        }
+    }
+}
+
+function updateProgress() {
+    const bar = document.getElementById('progressBar');
+    if (bar) bar.style.width = (((currentSlide + 1) / slideIds.length) * 100) + '%';
+}
+
+// ===== Reflection =====
+function selectReflection(btn, groupId) {
+    const group = document.getElementById(groupId);
+    if (group) {
+        group.querySelectorAll('.refl-option').forEach(b => b.classList.remove('selected'));
+    }
+    btn.classList.add('selected');
+    const resp = document.getElementById(groupId + '-response');
+    if (resp) resp.classList.add('visible');
+}
+
+// ===== Pledge =====
+function togglePledge(line) {
+    line.classList.toggle('checked');
+    const total = document.querySelectorAll('#pledgeLines .pledge-line').length;
+    const checked = document.querySelectorAll('#pledgeLines .pledge-line.checked').length;
+    const counter = document.getElementById('pledgeCounter');
+    if (counter) {
+        counter.textContent = checked + ' / ' + total + ' 선택됨';
+        counter.classList.toggle('complete', checked === total);
+    }
+}
+
+// ===== Prayer name =====
+function updatePrayerName(name) {
+    const display = name.trim() || '[이름]';
+    const d1 = document.getElementById('prayerNameDisplay');
+    const d2 = document.getElementById('prayerNameDisplay2');
+    if (d1) d1.textContent = display;
+    if (d2) d2.textContent = display;
+}
+
+// ===== Share / Copy =====
+function handleShare() {
+    const shareTitle = '🔥 "절대 안 섞인다"던 두 사람의 50km 반전 스토리! 🍿';
+    const shareText = `🚨 "너랑 나는 급이 달라" 청담동 복도에서 생긴 일...
+🔥 50km 너머 절대 못 섞인다던 두 사람의 반전 스토리 😱
+
+👀 내 마음속 그어진 선을 깨부수는 3분 에필로그!
+👇 카톡 링크에서 바로 확인해 보세요!`;
+
+    const data = {
+        title: shareTitle,
+        text: shareText,
+        url: window.location.href
+    };
+
+    if (navigator.share) {
+        navigator.share(data).catch(() => {});
+    } else {
+        navigator.clipboard.writeText(shareText + '\n' + window.location.href)
+            .then(() => showToast('후킹 공유 문구와 링크가 복사되었습니다! 🔥'));
+    }
+}
+
+function handleCopy() {
+    const copyText = `🚨 "너랑 나는 급이 달라" 청담동 복도 실화 이야기...
+🔥 50km 너머 절대 안 섞인다던 두 사람의 미친 반전 스토리를 아시나요? 😱
+
+👀 내 마음속 그어진 선을 깨부수는 3분 에필로그 🍿
+"우리 만남은 우연이 아니야"
+
+👇 링크 클릭하고 3분 만에 확인하기
+${window.location.href}`;
+
+    navigator.clipboard.writeText(copyText)
+        .then(() => showToast('카톡 공유 문구가 복사되었습니다! 🔥'))
+        .catch(() => showToast('복사에 실패했습니다.'));
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== Keyboard navigation =====
+document.addEventListener('keydown', e => {
+    if (currentSlide < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+});
+
+// ===== Touch swipe =====
+let touchStartX = 0;
+document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+    if (currentSlide < 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 60) navigate(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+</script>
 </body>
-
 </html>
