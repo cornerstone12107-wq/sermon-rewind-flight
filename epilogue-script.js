@@ -5,7 +5,7 @@ let isUserInteracted = false;
 
 function initAudio() {
     if (bgmAudio) return;
-    bgmAudio = new Audio('background-music.mp3');
+    bgmAudio = new Audio('bgm-inhistime.mp3');
     bgmAudio.loop = true;
     bgmAudio.volume = 0.65;
 
